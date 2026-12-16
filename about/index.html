@@ -554,7 +554,7 @@ const RK='hd_reviews_v1',OK='hd_review_owner';
 let memR=[],memO=[];
 const ld=(k,m)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):m}catch(e){return m}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-const getR=()=>ld(RK,memR),getO=()=>ld(OK,memO);
+const getR=()=>memR,getO=()=>Object.keys(ld('hd_rv_pw',{}));const savePw=(id,h)=>{const m=ld('hd_rv_pw',{});if(h)m[id]=h;else delete m[id];sv('hd_rv_pw',m)};const rvApi=b=>fetch(window.HD_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:'review'},b))}).then(r=>r.json()).catch(()=>({ok:false,error:'전송하지 못했습니다. 잠시 후 다시 시도해 주세요.'}));const loadR=()=>fetch(window.HD_API+'?action=reviews',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.ok){memR=j.items||[];const b=document.querySelector('[data-rv]');if(b)drawReviews(app)}}).catch(()=>{});
 const putR=a=>{memR=a;return sv(RK,a)},putO=a=>{memO=a;sv(OK,a)};
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nvNick=n=>{n=String(n);return n.includes('*')?n:n.slice(0,3)+'***'};
@@ -563,7 +563,7 @@ const stars=n=>'★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 async function hashPw(id,pw){const s=id+'|'+pw;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return 'f'+h}}
 const allR=()=>[...getR(),...SAMPLE.map(r=>({...r,sample:1}))];
-const phSrc=p=>p.startsWith('data:')?p:SRC(p);
+const phSrc=p=>p.startsWith('data:')?p:p.startsWith('drv:')?DRV(p.slice(4)):SRC(p);
 let rvState={kind:'전체',photo:false,sort:'new'};
 const reviewsPage=(v,nav)=>nav+`<section class="wrap rvp" data-rv="${v}"><div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap"><div><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin:0 0 8px">고객 리뷰</h1><p class="note" style="margin:0">상담부터 설치까지, 한스앤데코와 함께한 고객님의 이야기입니다.</p></div><button class="btn fill" type="button" data-rvw>리뷰 쓰기</button></div>
 <div class="rv-top" data-rvsum></div>
@@ -615,18 +615,18 @@ ${ed?'':`<label class="full">비밀번호 (4자리 이상)<input name="pw" type=
  f.querySelector('[data-file]').onchange=async e=>{const fs=[...e.target.files].slice(0,5-photos.length);for(const fl of fs){try{photos.push(await shrink(fl))}catch(_){err.textContent='사진을 읽지 못했습니다.'}}e.target.value='';drawT()};
  f.onsubmit=async e=>{e.preventDefault();const d=new FormData(f),name=(d.get('name')||'').trim(),text=(d.get('text')||'').trim();
   if(!name){err.textContent='성함을 입력해 주세요.';return}if(text.length<10){err.textContent='리뷰 내용을 10자 이상 써 주세요.';return}
-  const list=getR();
-  if(ed){const i=list.findIndex(z=>z.id===x.id);if(i<0){closeM();return}Object.assign(list[i],{name,kind:d.get('kind'),home:d.get('home'),size:(d.get('size')||'').trim(),rating,tags,text,photos,edited:1})}
-  else{const pw=d.get('pw')||'';if(pw.length<4){err.textContent='비밀번호를 4자리 이상 입력해 주세요.';return}const id='r'+Date.now().toString(36);list.unshift({id,name,kind:d.get('kind'),home:d.get('home'),size:(d.get('size')||'').trim(),rating,tags,text,photos,date:today(),ts:Date.now(),pwh:await hashPw(id,pw)});putO([...getO(),id])}
-  if(!putR(list)){err.textContent='사진 용량이 커서 저장하지 못했습니다. 사진 수를 줄여 주세요.';return}
-  closeM();drawReviews(root)};
+  const sb=f.querySelector('[type=submit]');sb.disabled=true;err.textContent='저장하는 중입니다…';const rv={name,kind:d.get('kind'),home:d.get('home'),size:(d.get('size')||'').trim(),rating,tags,text,photos};let j;
+  if(ed){j=await rvApi({op:'edit',id:x.id,pwh:ld('hd_rv_pw',{})[x.id],review:rv})}
+  else{const pw=d.get('pw')||'';if(pw.length<4){err.textContent='비밀번호를 4자리 이상 입력해 주세요.';sb.disabled=false;return}const id='r'+Date.now().toString(36);const h=await hashPw(id,pw);j=await rvApi({op:'add',id,pwh:h,review:rv});if(j.ok)savePw(j.id||id,h)}
+  sb.disabled=false;if(!j.ok){err.textContent=j.error||'저장하지 못했습니다.';return}
+  closeM();loadR()};
 }
 function pwM(x,then){
  if(getO().includes(x.id)){then();return}
  openM(`<h2>본인 확인</h2><p class="note" style="margin:-8px 0 16px">리뷰를 쓸 때 정한 비밀번호를 입력해 주세요.</p><form data-pf style="grid-template-columns:minmax(0,1fr)"><label>비밀번호<input name="pw" type="password" required autocomplete="current-password"></label><p class="err" data-err aria-live="polite"></p><div class="acts"><button class="btn" type="button" data-mx>취소</button><button class="btn fill" type="submit">확인</button></div></form>`);
- const f=rvbox.querySelector('[data-pf]');f.onsubmit=async e=>{e.preventDefault();const pw=new FormData(f).get('pw')||'';if(await hashPw(x.id,pw)===x.pwh){putO([...getO(),x.id]);then()}else f.querySelector('[data-err]').textContent='비밀번호가 맞지 않습니다. 리뷰를 쓴 분만 수정·삭제할 수 있습니다.'};
+ const f=rvbox.querySelector('[data-pf]');f.onsubmit=async e=>{e.preventDefault();const pw=new FormData(f).get('pw')||'';const h=await hashPw(x.id,pw),j=await rvApi({op:'check',id:x.id,pwh:h});if(j.ok){savePw(x.id,h);then()}else f.querySelector('[data-err]').textContent=j.error||'비밀번호가 맞지 않습니다.'};
 }
-function delM(x,root){openM(`<h2>리뷰 삭제</h2><p>이 리뷰를 삭제할까요? 삭제하면 되돌릴 수 없습니다.</p><div class="acts"><button class="btn" type="button" data-mx>취소</button><button class="btn fill" type="button" data-yes>삭제</button></div>`);rvbox.querySelector('[data-yes]').onclick=()=>{putR(getR().filter(z=>z.id!==x.id));putO(getO().filter(z=>z!==x.id));closeM();drawReviews(root)}}
+function delM(x,root){openM(`<h2>리뷰 삭제</h2><p>이 리뷰를 삭제할까요? 삭제하면 되돌릴 수 없습니다.</p><div class="acts"><button class="btn" type="button" data-mx>취소</button><button class="btn fill" type="button" data-yes>삭제</button></div>`);rvbox.querySelector('[data-yes]').onclick=async e=>{e.target.disabled=true;const j=await rvApi({op:'del',id:x.id,pwh:ld('hd_rv_pw',{})[x.id]});if(j.ok){memR=memR.filter(z=>z.id!==x.id);savePw(x.id);closeM();drawReviews(root)}else{e.target.disabled=false;alert(j.error||'삭제하지 못했습니다.')}}}
 function wireReviews(r){
  const box=r.querySelector('[data-rv]');if(!box)return;drawReviews(r);
  box.querySelector('[data-rvw]').onclick=()=>formM(null,r);
@@ -862,7 +862,7 @@ const setCT=c=>{c=c&&typeof c==='object'?c:{};const d=JSON.parse(JSON.stringify(
 const go=r=>{history.replaceState(null,'','/'+(r?(P[r]?'works/'+r:r)+'/':'')+location.search);render()};
 window.HD_DEF=()=>JSON.parse(JSON.stringify(DEF0));
 window.HD_PREVIEW=(c,r,sel)=>{setCT(c);if(r!=null)go(r);else render();if(sel)setTimeout(()=>{const el=document.querySelector(sel);if(el){el.scrollIntoView({block:'center'});el.classList.add('hd-hl');setTimeout(()=>el.classList.remove('hd-hl'),1600)}},120)};
-{const o=(location.hash||'').slice(1);if(location.pathname==='/'&&o&&(['works','about','reviews','contact','youtube','instagram'].includes(o)||P[o])){location.replace(P[o]?'/works/'+o+'/':'/'+o+'/')}}const API_URL='',CK='hd_ct_v1',PV=/[?&]preview/.test(location.search);window.HD_API=API_URL;const getJ=(u,n=3,d=600)=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>n>1?new Promise(r=>setTimeout(r,d)).then(()=>getJ(u,n-1,d*1.6)):Promise.reject(e));if(PV){document.documentElement.classList.add('pv');document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(!a||a.target)return;e.preventDefault();const g=a.getAttribute('href').split('/').filter(Boolean);go(g[0]==='works'&&g[1]?g[1]:(g[0]||''))},true);render();plHide(300)}else{let cur=null;try{cur=localStorage.getItem(CK)}catch(e){}if(cur){try{setCT(JSON.parse(cur))}catch(e){cur=null}}render();plHide(650);if(API_URL)getJ(API_URL+'?action=content').then(c=>{const t=JSON.stringify(c||{});if(t!==cur){try{localStorage.setItem(CK,t)}catch(e){}const y=scrollY;setCT(c);render();scrollTo(0,y)}}).catch(()=>{})}if(0){}else pl.classList.remove('on');
+{const o=(location.hash||'').slice(1);if(location.pathname==='/'&&o&&(['works','about','reviews','contact','youtube','instagram'].includes(o)||P[o])){location.replace(P[o]?'/works/'+o+'/':'/'+o+'/')}}const API_URL='https://script.google.com/macros/s/AKfycbzH0pqGbVDZrm0HHHhM3tFB_4J38mQU4k-ZaaPbc4mWeTqL030fR31TocFT9zAk01m5/exec',CK='hd_ct_v1',PV=/[?&]preview/.test(location.search);window.HD_API=API_URL;if(API_URL&&!PV)setTimeout(loadR,0);const getJ=(u,n=3,d=600)=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>n>1?new Promise(r=>setTimeout(r,d)).then(()=>getJ(u,n-1,d*1.6)):Promise.reject(e));if(PV){document.documentElement.classList.add('pv');document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(!a||a.target)return;e.preventDefault();const g=a.getAttribute('href').split('/').filter(Boolean);go(g[0]==='works'&&g[1]?g[1]:(g[0]||''))},true);render();plHide(300)}else{let cur=null;try{cur=localStorage.getItem(CK)}catch(e){}if(cur){try{setCT(JSON.parse(cur))}catch(e){cur=null}}render();plHide(650);if(API_URL)getJ(API_URL+'?action=content').then(c=>{const t=JSON.stringify(c||{});if(t!==cur){try{localStorage.setItem(CK,t)}catch(e){}const y=scrollY;setCT(c);render();scrollTo(0,y)}}).catch(()=>{})}if(0){}else pl.classList.remove('on');
 }
 
 </script>
