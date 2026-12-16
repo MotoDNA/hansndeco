@@ -24,6 +24,7 @@ h1,h2,h3{margin:0;font-weight:500;line-height:1.15}
 .btn.fill{background:var(--ink);color:#fff;border-color:var(--ink)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.hd-hl{outline:3px solid #E8892B!important;outline-offset:4px;transition:outline-color .3s}
 </style>
 </head>
 <body>
@@ -466,6 +467,37 @@ const IG='https://www.instagram.com/hans_n_deco/';
 const TEL='010-3306-5975';
 const ADDR='파주시 야당동 송학1길 6';
 const CTA='상담 신청하기';
+// ---------- 관리자 페이지에서 고친 내용(CT) ----------
+const CT={};
+const DRV=id=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz='+(innerWidth<760?'w1600':'w3200');
+const SRC=k=>{const u=CT.up&&CT.up[k];return u?(/^(data:|https?:)/.test(u)?u:DRV(u)):'/img/'+k+'.jpg'};
+const T={
+ heroSub:'공간을 넘어, 삶의 감각을 설계합니다\nInterior & Space Consulting · 파주 쇼룸',
+ aboutBig:'소재의 깊이와 빛의 여운,\n취향이 머무는 공간',
+ about:'인테리어가 공간의 형태를 완성하는 일이라면, 스타일링은 그 안에서 살아갈 사람의 취향과 일상을 완성하는 일입니다. 한스앤데코는 커튼과 블라인드, 가구와 베딩, 인테리어 컨설팅까지 한 곳에서 제안하는 라이프스타일 공간 컨설팅 스튜디오입니다.\n\n공간의 품격은 값비싼 소재보다 컬러의 비례와 가구의 균형, 빛의 섬세한 조율에서 나온다고 믿습니다. 그래서 유행을 따르기보다 거주자의 생활 방식을 먼저 듣고, 소재와 색, 빛의 흐름이 집 전체에서 하나로 이어지도록 설계합니다.',
+ aboutNote:'대표 한승희 · 경력 20년 이상',
+ field:'홈스타일링 · 공간연출컨설팅 · 인테리어 · 가구 · 패브릭 · 베딩',
+ career:'20년 이상',
+ endTxt:'창 사진 한 장과 좋아하는 분위기 하나면 충분합니다. 나머지는 한스앤데코가 함께 설계합니다.',
+ litNote:'빛은 소재의 질감과 공간의 깊이를 드러내는 마지막 마감재입니다. 전구 버튼을 누르거나, PC에서는 사진에 마우스를 올리고 휴대폰에서는 0.5초 꾹 눌러 같은 공간의 낮과 밤을 비교해 보세요.',
+ showNote:'한 팀씩 충분한 시간을 들여 원단의 질감과 색, 가구의 비례를 직접 보고 만지며 상담할 수 있도록 100% 예약제로 운영합니다. 방문 전 꼭 예약해 주세요.'
+};
+const STEPS=[['취향 상담','생활 방식과 좋아하는 분위기, 일정과 예산을 먼저 듣습니다. 좋아하는 사진 몇 장이면 충분합니다.'],['공간 진단 · 실측','창의 크기와 빛의 방향, 동선과 기존 가구를 현장에서 직접 확인합니다.'],['디자인 제안','컬러·소재·조명·가구 배치를 하나의 방향으로 정리해 원단 샘플과 함께 제안합니다.'],['제작 · 설치 · 스타일링','맞춤 제작 후 설치하고, 마지막 오브제 배치까지 마무리합니다.']];
+const tx=k=>String(T[k]??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/\n/g,'<br>');
+function applyCT(c){
+ if(!c||typeof c!=='object')return;
+ for(const k in CT)delete CT[k];Object.assign(CT,JSON.parse(JSON.stringify(c)));
+ if(c.tx)for(const k in c.tx)if(k in T&&typeof c.tx[k]==='string')T[k]=c.tx[k];
+ const put=(a,b)=>{if(Array.isArray(b))a.splice(0,a.length,...b)};
+ if(Array.isArray(c.steps))put(STEPS,c.steps);
+ if(c.P&&typeof c.P==='object'){for(const k in P)delete P[k];Object.assign(P,c.P)}
+ if(Array.isArray(c.order))put(ORDER,c.order.filter(id=>P[id]&&!P[id].hide));
+ if(Array.isArray(c.cats))put(CATS,c.cats);
+ if(Array.isArray(c.lit)&&c.lit.length)put(LIT,c.lit);
+ if(Array.isArray(c.hero)&&c.hero.length)put(HA,c.hero);
+ if(Array.isArray(c.faq)&&c.faq.length)put(FAQ,c.faq);
+}
+
 // 공간 데이터 : 한스앤데코 제공 사진(2026-12-16). 공간 이름은 시안용 임시 이름(tmp:true)
 const P={
  skyliv:{name:'시티뷰 쉬어 리빙',tmp:1,tag:'거실 · 쉬어 커튼',line:'창밖 풍경은 그대로 두고 빛만 부드럽게 거르도록, 아이보리 쉬어 커튼을 천장 간접조명 라인에 맞춰 바닥까지 내렸습니다. 실내와 바깥의 경계가 자연스럽게 이어지는 거실입니다.',cover:'n43',g:['n43','n47']},
@@ -481,15 +513,15 @@ const P={
 const ORDER=['skyliv','camel','jade','twin','walnut','charcoal','living','oak','suite'];
 const LAND=new Set(['n01','n02','n07','n09','n21','n30','n38','n41']);
 const PORT=new Set(['n31','n32','n33','n34','n40']);
-const im=(k,alt,lazy=true)=>`<img src="/img/${k}.jpg" alt="${alt||'한스앤데코 인테리어 사진'}"${lazy?' loading="lazy"':''} decoding="async">`;
+const im=(k,alt,lazy=true)=>`<img src="${SRC(k)}" alt="${alt||'한스앤데코 인테리어 사진'}"${lazy?' loading="lazy"':''} decoding="async">`;
 const logo=`<span class="lg" aria-hidden="true">HAN’S &amp; DECO</span>`;
 const nm=id=>P[id].name+(P[id].tmp?'':'');
 const ov=id=>`<span class="ov">${logo}<span class="nm">${P[id].name}</span><span class="ln"></span><span class="py">${P[id].tag}</span></span>`;
 const tiles=(v)=>`<div class="grid">${ORDER.map(id=>`<button class="tile" data-lb="${P[id].cover}" data-id="${id}" data-v="${v}" aria-label="${P[id].name} 사진 크게 보기">${im(P[id].cover,P[id].name)}${ov(id)}</button>`).join('')}</div>`;
 const tmpNote='';
-const facts=`<div class="facts"><div><small>분야</small><strong>홈스타일링 · 공간연출컨설팅 · 인테리어 · 가구 · 패브릭 · 베딩</strong></div><div><small>쇼룸</small><strong>${ADDR}</strong></div><div><small>상담 전화</small><strong>${TEL}</strong></div><div><small>경력</small><strong>20년 이상</strong><small>대표 한승희</small></div></div>`;
-const steps=`<div class="steps"><div><b>취향 상담</b><p>생활 방식과 좋아하는 분위기, 일정과 예산을 먼저 듣습니다. 좋아하는 사진 몇 장이면 충분합니다.</p></div><div><b>공간 진단 · 실측</b><p>창의 크기와 빛의 방향, 동선과 기존 가구를 현장에서 직접 확인합니다.</p></div><div><b>디자인 제안</b><p>컬러·소재·조명·가구 배치를 하나의 방향으로 정리해 원단 샘플과 함께 제안합니다.</p></div><div><b>제작 · 설치 · 스타일링</b><p>맞춤 제작 후 설치하고, 마지막 오브제 배치까지 마무리합니다.</p></div></div>`;
-const aboutTxt=`<p>인테리어가 공간의 형태를 완성하는 일이라면, 스타일링은 그 안에서 살아갈 사람의 취향과 일상을 완성하는 일입니다. 한스앤데코는 커튼과 블라인드, 가구와 베딩, 인테리어 컨설팅까지 한 곳에서 제안하는 라이프스타일 공간 컨설팅 스튜디오입니다.</p><p>공간의 품격은 값비싼 소재보다 컬러의 비례와 가구의 균형, 빛의 섬세한 조율에서 나온다고 믿습니다. 그래서 유행을 따르기보다 거주자의 생활 방식을 먼저 듣고, 소재와 색, 빛의 흐름이 집 전체에서 하나로 이어지도록 설계합니다.</p><p class="note">대표 한승희 · 경력 20년 이상</p>`;
+const facts=()=>`<div class="facts"><div><small>분야</small><strong>${tx('field')}</strong></div><div><small>쇼룸</small><strong>${ADDR}</strong></div><div><small>상담 전화</small><strong>${TEL}</strong></div><div><small>경력</small><strong>${tx('career')}</strong><small>대표 한승희</small></div></div>`;
+const steps=()=>`<div class="steps">${STEPS.map(([b,d])=>`<div><b>${esc(b)}</b><p>${esc(d)}</p></div>`).join('')}</div>`;
+const aboutTxt=()=>String(T.about).split(/\n\s*\n/).map(x=>`<p>${esc(x).replace(/\n/g,'<br>')}</p>`).join('')+`<p class="note">${tx('aboutNote')}</p>`;
 const form=(v)=>`<form class="form" data-form>
 <label>성함<input name="n" required autocomplete="name"></label>
 <label>연락처<input name="p" required inputmode="tel" autocomplete="tel"></label>
@@ -505,8 +537,8 @@ const form=(v)=>`<form class="form" data-form>
 <div class="msg" data-msg role="status" aria-live="polite"><b data-mt></b><p data-mb style="margin:8px 0 0"></p><div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:14px"><a class="out" href="tel:01033065975">전화 010-3306-5975 ↗</a><a class="out" href="https://naver.me/IFFdSWPX" target="_blank" rel="noopener">네이버 예약 ↗</a></div></div>`;
 const foot=`<footer class="foot wrap"><img class="foot-lg" src="/img/hans-deco-circle.svg" alt="HANS &amp; DECO 원형 로고"><div class="foot-t">HAN’S &amp; DECO 한스앤데코 · 쇼룸 ${ADDR} · ${TEL}<br>대표 한승희 · 사업자등록번호 342-22-01787</div></footer>`;
 const menu=(v,ko)=>{const L=ko?['소개','작업','리뷰','유튜브','인스타그램','상담']:['About','Works','Reviews','YouTube','Instagram','Contact'];return `<nav class="menu" aria-label="메뉴"><a href="#${v}-about">${L[0]}</a><a href="#${v}-works">${L[1]}</a><a href="#${v}-reviews">${L[2]}</a><a href="#${v}-youtube">${L[3]}</a><a href="#${v}-instagram">${L[4]}</a><a href="#${v}-contact">${L[5]}</a></nav>`};
-const projectBody=(v,id)=>{const p=P[id];const g=p.g.map((k,i)=>`<div class="${LAND.has(k)?'w':''}">${im(k,p.name+' 사진 '+(i+1),i>1)}</div>`).join('');
- const lt=p.pairs?`<h2 style="margin-top:56px">조명 켜기 · 끄기</h2><p class="note" style="margin:-8px 0 20px">같은 자리에서 찍은 두 장입니다. PC에서는 사진에 마우스를 올리면, 휴대폰에서는 0.5초 꾹 누르면 간접조명을 켠 모습으로 바뀝니다.</p><div class="lts">${p.pairs.map(([a,b])=>`<figure class="lt" data-lt tabindex="0" aria-label="${p.name} 조명 켜고 끄기 비교 사진"><img src="/img/${a}.jpg" alt="${p.name} 조명 끈 모습" loading="lazy"><img src="/img/${b}.jpg" alt="${p.name} 조명 켠 모습" loading="lazy"><span class="lt-hint"><span class="pc">마우스를 올리면 조명이 켜집니다</span><span class="mo">0.5초 꾹 누르면 조명이 켜집니다</span></span></figure>`).join('')}</div>`:'';
+const projectBody=(v,id)=>{const p=P[id];const g=p.g.map((k,i)=>`<div class="${(LAND.has(k)||(CT.dim&&CT.dim[k]&&CT.dim[k][0]>CT.dim[k][1]*1.15))?'w':''}">${im(k,p.name+' 사진 '+(i+1),i>1)}</div>`).join('');
+ const lt=p.pairs?`<h2 style="margin-top:56px">조명 켜기 · 끄기</h2><p class="note" style="margin:-8px 0 20px">같은 자리에서 찍은 두 장입니다. PC에서는 사진에 마우스를 올리면, 휴대폰에서는 0.5초 꾹 누르면 간접조명을 켠 모습으로 바뀝니다.</p><div class="lts">${p.pairs.map(([a,b])=>`<figure class="lt" data-lt tabindex="0" aria-label="${p.name} 조명 켜고 끄기 비교 사진"><img src="${SRC(a)}" alt="${p.name} 조명 끈 모습" loading="lazy"><img src="${SRC(b)}" alt="${p.name} 조명 켠 모습" loading="lazy"><span class="lt-hint"><span class="pc">마우스를 올리면 조명이 켜집니다</span><span class="mo">0.5초 꾹 누르면 조명이 켜집니다</span></span></figure>`).join('')}</div>`:'';
  const i=ORDER.indexOf(id),nx=ORDER[(i+1)%ORDER.length];
  return `<section class="wrap"><div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px"><div><p class="note" style="margin:0 0 6px">${p.tag}</p><h1 style="font-size:clamp(28px,3.4vw,46px)">${p.name}</h1></div><a class="btn cta" href="#${v}-contact">${CTA}</a></div>
  <p style="max-width:640px;margin:0 0 32px">${p.line}</p>${p.tmp?tmpNote:''}<div class="detail-g">${g}</div>${lt}
@@ -531,7 +563,7 @@ const stars=n=>'★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 async function hashPw(id,pw){const s=id+'|'+pw;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return 'f'+h}}
 const allR=()=>[...getR(),...SAMPLE.map(r=>({...r,sample:1}))];
-const phSrc=p=>p.startsWith('data:')?p:'/img/'+p+'.jpg';
+const phSrc=p=>p.startsWith('data:')?p:SRC(p);
 let rvState={kind:'전체',photo:false,sort:'new'};
 const reviewsPage=(v,nav)=>nav+`<section class="wrap rvp" data-rv="${v}"><div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap"><div><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin:0 0 8px">고객 리뷰</h1><p class="note" style="margin:0">상담부터 설치까지, 한스앤데코와 함께한 고객님의 이야기입니다.</p></div><button class="btn fill" type="button" data-rvw>리뷰 쓰기</button></div>
 <div class="rv-top" data-rvsum></div>
@@ -653,29 +685,29 @@ const RVQ=['nv2','nv5','nv9'];
 const rvTeaser=v=>{const L=RVQ.map(id=>SAMPLE.find(x=>x.id===id));return `<section class="wrap"><div class="rvq-h"><h2>Reviews</h2><a class="btn" href="#${v}-reviews">리뷰 전체 보기</a></div>
 <div class="rvq-kw">${NV_KW.map(k=>`<span>${k[0]}<b>${k[1]}</b></span>`).join('')}</div>
 <div class="rvq">${L.map(x=>`<article><p>“${esc(x.text.replace(/\n/g,' ').slice(0,150))}${x.text.length>150?'…':''}”</p><span class="who">${esc(nvNick(x.name))} · ${esc(x.kind)} · <span style="color:#03a94d">N</span> 네이버 방문자 리뷰</span></article>`).join('')}</div></section>`};
-const showroom=v=>`<section class="wrap"><h2>Showroom</h2><div class="show"><div><span class="badge">100% 예약제</span><p class="lead">쇼룸은 <b>예약하신 분만</b> 방문하실 수 있습니다.</p><p class="note" style="margin:0">한 팀씩 충분한 시간을 들여 원단의 질감과 색, 가구의 비례를 직접 보고 만지며 상담할 수 있도록 100% 예약제로 운영합니다. 방문 전 꼭 예약해 주세요.</p></div>
+const showroom=v=>`<section class="wrap"><h2>Showroom</h2><div class="show"><div><span class="badge">100% 예약제</span><p class="lead">쇼룸은 <b>예약하신 분만</b> 방문하실 수 있습니다.</p><p class="note" style="margin:0">${tx('showNote')}</p></div>
 <div><dl><dt>위치</dt><dd>경기도 ${ADDR} (야당역 3번 출구 도보 6분)</dd><dt>운영 시간</dt><dd>오전 11시 – 오후 7시 · 연중무휴 (예약 필수)<small class="away">외부 업무가 잦아 부재중일 경우가 있습니다.<br>반드시 방문 예약 후 방문해 주세요.</small></dd><dt>예약 방법</dt><dd>전화 ${TEL} · 네이버 예약 · 상담 신청</dd><dt>주차</dt><dd>쇼룸 앞 주차 가능</dd></dl>
 <div class="acts"><a class="btn cta" href="#${v}-contact">문의·방문예약</a><a class="out" href="https://naver.me/IFFdSWPX" target="_blank" rel="noopener">네이버 예약 ↗</a><a class="out" href="tel:01033065975">전화 예약 ↗</a></div></div></div></section>`;
 const breeze=()=>`<section class="wrap bz-sec"><h2>Breeze</h2><p class="note">한스앤데코의 쉬어 커튼은 바람 한 줄기에도 부드럽게 흔들립니다.</p>
 <div class="bz-wrap"><div class="bz-txt"><p class="bz-q">창밖의 풍경은 그대로,<br>빛은 부드럽게.</p><p>천장 간접조명 라인에서 바닥까지 곧게 떨어지는 아이보리 쉬어 커튼. 창의 비례에 맞춰 주름 간격과 길이를 정하면, 바람이 스칠 때마다 공간에 잔잔한 리듬이 생깁니다.</p></div>
 <div class="bz" data-bz><canvas aria-hidden="true"></canvas><img src="/img/n43.jpg" alt="시티뷰 창 양옆의 아이보리 쉬어 커튼" loading="lazy" decoding="async"><span class="bz-hint"><i></i>커튼 위로 움직여 보세요</span></div></div></section>`;
-const lit=()=>`<section class="wrap lit"><h2>Lighting</h2><p class="note">빛은 소재의 질감과 공간의 깊이를 드러내는 마지막 마감재입니다. 전구 버튼을 누르거나, PC에서는 사진에 마우스를 올리고 휴대폰에서는 0.5초 꾹 눌러 같은 공간의 낮과 밤을 비교해 보세요.</p>
-<figure class="lt lt-big" data-lt data-litfig tabindex="0" aria-label="조명 켜고 끄기 비교 사진"><img src="/img/${LIT[0][0]}.jpg" alt="${LIT[0][2]} 조명 끈 모습" loading="lazy"><img src="/img/${LIT[0][1]}.jpg" alt="${LIT[0][2]} 조명 켠 모습" loading="lazy"><figcaption>${LIT[0][2]}</figcaption><button type="button" class="bulb" data-bulb aria-pressed="false" aria-label="조명 켜기">${BULB}<span>OFF</span></button><span class="lt-hint"><span class="pc">마우스를 올리면 조명이 켜집니다</span><span class="mo">0.5초 꾹 누르면 조명이 켜집니다</span></span></figure>
-<div class="lit-th">${LIT.map((x,i)=>`<button type="button" data-litpick="${i}" aria-pressed="${i?'false':'true'}" aria-label="${x[2]} 보기"><img src="/img/${x[1]}.jpg" alt="" loading="lazy"></button>`).join('')}</div></section>`;
+const lit=()=>`<section class="wrap lit"><h2>Lighting</h2><p class="note">${tx('litNote')}</p>
+<figure class="lt lt-big" data-lt data-litfig tabindex="0" aria-label="조명 켜고 끄기 비교 사진"><img src="${SRC(LIT[0][0])}" alt="${LIT[0][2]} 조명 끈 모습" loading="lazy"><img src="${SRC(LIT[0][1])}" alt="${LIT[0][2]} 조명 켠 모습" loading="lazy"><figcaption>${LIT[0][2]}</figcaption><button type="button" class="bulb" data-bulb aria-pressed="false" aria-label="조명 켜기">${BULB}<span>OFF</span></button><span class="lt-hint"><span class="pc">마우스를 올리면 조명이 켜집니다</span><span class="mo">0.5초 꾹 누르면 조명이 켜집니다</span></span></figure>
+<div class="lit-th">${LIT.map((x,i)=>`<button type="button" data-litpick="${i}" aria-pressed="${i?'false':'true'}" aria-label="${x[2]} 보기"><img src="${SRC(x[1])}" alt="" loading="lazy"></button>`).join('')}</div></section>`;
 // ---------- 시안 A ----------
 const HA=['h1','h2','h3'];
 const A={
  nav:()=>`<header class="nav wrap"><a class="wm" href="#a"><img class="lg-g" src="/img/hans-deco-line-green.svg" alt="HANS &amp; DECO 한스앤데코"><img class="lg-c" src="/img/hans-deco-line-cream.svg" alt="" aria-hidden="true"></a>${menu('a')}</header>`,
- home(){return this.nav()+`<div class="wrap"><div class="hero" data-hero><div class="sl">${HA.map((k,i)=>`<img src="/img/${k}.jpg" alt="한스앤데코 대표 사진 ${i+1}" class="${i?'':'on'}"${i>1?' loading="lazy"':''} decoding="async">`).join('')}<div class="hdots">${HA.map((k,i)=>`<button type="button" data-hd="${i}" aria-label="${i+1}번째 사진" aria-current="${i?'false':'true'}"></button>`).join('')}</div></div>
- <div class="cap enter"><h1><img src="/img/hans-deco-text-cream.svg" alt="HANS &amp; DECO 한스앤데코 · 파주 커튼·홈스타일링 인테리어 컨설팅"></h1><p>공간을 넘어, 삶의 감각을 설계합니다<br>Interior &amp; Space Consulting · 파주 쇼룸</p><a class="btn cta" href="#a-contact">${CTA}</a></div>
+ home(){return this.nav()+`<div class="wrap"><div class="hero" data-hero><div class="sl">${HA.map((k,i)=>`<img src="${SRC(k)}" alt="한스앤데코 대표 사진 ${i+1}" class="${i?'':'on'}"${i>1?' loading="lazy"':''} decoding="async">`).join('')}<div class="hdots">${HA.map((k,i)=>`<button type="button" data-hd="${i}" aria-label="${i+1}번째 사진" aria-current="${i?'false':'true'}"></button>`).join('')}</div></div>
+ <div class="cap enter"><h1><img src="/img/hans-deco-text-cream.svg" alt="HANS &amp; DECO 한스앤데코 · 파주 커튼·홈스타일링 인테리어 컨설팅"></h1><p>${tx('heroSub')}</p><a class="btn cta" href="#a-contact">${CTA}</a></div>
  </div></div>
  <section class="wrap"><h2>Our Service</h2>${cats()}</section>${breeze()}${lit()}${showroom('a')}${rvTeaser('a')}
- <section class="wrap" id="about"><div class="about"><div class="ab-pic">${im('n32','월넛 다이닝과 쉬어 커튼')}<img class="ab-badge" src="/img/hans-deco-circle.svg" alt="" aria-hidden="true"></div><div><p class="big">소재의 깊이와 빛의 여운,<br>취향이 머무는 공간</p>${aboutTxt}</div></div></section>
- <section class="wrap">${facts}</section>
- <section class="wrap"><h2>진행 순서</h2>${steps}</section>
- <section class="end wrap"><h2>상담 신청</h2><p>창 사진 한 장과 좋아하는 분위기 하나면 충분합니다. 나머지는 한스앤데코가 함께 설계합니다.</p><a class="btn cta" href="#a-contact">${CTA}</a></section>`+foot},
+ <section class="wrap" id="about"><div class="about"><div class="ab-pic">${im('n32','월넛 다이닝과 쉬어 커튼')}<img class="ab-badge" src="/img/hans-deco-circle.svg" alt="" aria-hidden="true"></div><div><p class="big">${tx('aboutBig')}</p>${aboutTxt()}</div></div></section>
+ <section class="wrap">${facts()}</section>
+ <section class="wrap"><h2>진행 순서</h2>${steps()}</section>
+ <section class="end wrap"><h2>상담 신청</h2><p>${tx('endTxt')}</p><a class="btn cta" href="#a-contact">${CTA}</a></section>`+foot},
  works(){return this.nav()+`<section class="wrap"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:28px">Our Service</h1>${cats()}<h2 style="margin-top:clamp(64px,8vw,110px)">현장별로 보기</h2>${tiles('a')}<div style="margin-top:16px">${tmpNote}</div></section>`+foot},
- about(){return this.nav()+`<section class="wrap"><div class="about"><div class="ab-pic">${im('n32','월넛 다이닝과 쉬어 커튼',false)}<img class="ab-badge" src="/img/hans-deco-circle.svg" alt="" aria-hidden="true"></div><div><h1 class="big" style="font-family:'Noto Serif KR',serif;font-size:clamp(26px,3vw,40px);margin-bottom:20px">한스앤데코 소개</h1>${aboutTxt}</div></div></section><section class="wrap">${facts}</section><section class="wrap"><h2>진행 순서</h2>${steps}</section>`+foot},
+ about(){return this.nav()+`<section class="wrap"><div class="about"><div class="ab-pic">${im('n32','월넛 다이닝과 쉬어 커튼',false)}<img class="ab-badge" src="/img/hans-deco-circle.svg" alt="" aria-hidden="true"></div><div><h1 class="big" style="font-family:'Noto Serif KR',serif;font-size:clamp(26px,3vw,40px);margin-bottom:20px">한스앤데코 소개</h1>${aboutTxt()}</div></div></section><section class="wrap">${facts()}</section><section class="wrap"><h2>진행 순서</h2>${steps()}</section>`+foot},
  contact(){return this.nav()+`<section class="wrap" style="max-width:900px"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:12px">상담 신청</h1><p class="note" style="margin:0 0 28px">쇼룸 ${ADDR} · ${TEL} · <a href="#dir" data-jump>오시는 길</a></p>${form('a')}${faqSec()}${dir}</section>`+foot},
  reviews(){return reviewsPage('a',this.nav())},
  project(id){return this.nav()+projectBody('a',id)+foot}
@@ -710,7 +742,7 @@ const app=document.getElementById('app');
 const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');
 let lastFocus=null,heroIdx=0;
 let lbList=[],lbIdx=0;
-function showLb(i){lbIdx=(i+lbList.length)%lbList.length;const it=lbList[lbIdx],a=document.getElementById('lblink');document.getElementById('lbct').textContent=(lbIdx+1)+' / '+lbList.length;if(it.dataset&&it.dataset.cat){const c=CATS[+it.dataset.cat];lbimg.src='/img/'+it.dataset.lb+'.jpg';lbimg.alt=c.t+' 작업 사진';document.getElementById('lbname').textContent=c.t;a.hidden=true}else if(it.src){lbimg.src=it.src;lbimg.alt='고객 리뷰 사진';document.getElementById('lbname').textContent='고객 리뷰 사진';a.hidden=true}else{const t=it.dataset,k=t.lb,id=t.id,v=t.v;lbimg.src='/img/'+k+'.jpg';lbimg.alt=P[id].name;document.getElementById('lbname').textContent=P[id].name;a.href='/works/'+id+'/';a.hidden=false}const one=lbList.length<2;document.getElementById('lbp').hidden=one;document.getElementById('lbn').hidden=one}
+function showLb(i){lbIdx=(i+lbList.length)%lbList.length;const it=lbList[lbIdx],a=document.getElementById('lblink');document.getElementById('lbct').textContent=(lbIdx+1)+' / '+lbList.length;if(it.dataset&&it.dataset.cat){const c=CATS[+it.dataset.cat];lbimg.src=SRC(it.dataset.lb);lbimg.alt=c.t+' 작업 사진';document.getElementById('lbname').textContent=c.t;a.hidden=true}else if(it.src){lbimg.src=it.src;lbimg.alt='고객 리뷰 사진';document.getElementById('lbname').textContent='고객 리뷰 사진';a.hidden=true}else{const t=it.dataset,k=t.lb,id=t.id,v=t.v;lbimg.src=SRC(k);lbimg.alt=P[id].name;document.getElementById('lbname').textContent=P[id].name;a.href='/works/'+id+'/';a.hidden=false}const one=lbList.length<2;document.getElementById('lbp').hidden=one;document.getElementById('lbn').hidden=one}
 function openPhotos(srcs,i){lastFocus=document.activeElement;lbList=srcs.map(src=>({src}));showLb(i);lb.classList.add('on');document.getElementById('lbx').focus()}
 function openLb(el){lastFocus=document.activeElement;const sc=el.closest('[data-lbscope]')||el.closest('section')||document;lbList=[...sc.querySelectorAll('[data-lb]')];showLb(lbList.indexOf(el));lb.classList.add('on');document.getElementById('lbx').focus()}
 document.getElementById('lbp').onclick=()=>showLb(lbIdx-1);
@@ -727,12 +759,12 @@ function wireBreeze(box){
  const cv=box.querySelector('canvas'),img=box.querySelector('img'),ctx=cv.getContext('2d');
  const RS=[{x0:0,x1:.362,y0:.252,y1:.865,poly:[[0,.252],[.362,.261],[.362,.803],[.17,.835],[0,.862]]},{x0:.772,x1:.964,y0:.321,y1:.718,poly:[[.772,.321],[.964,.339],[.964,.695],[.772,.718]]}],FX=.5,FY=.5,COL=3;let LY,LX,MK,R,W,H,dpr,sc,ox,oy,src,N,d,v,run=false,vis=false,last=null,raf,t0=performance.now(),energy=1;
  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
- function layout(){dpr=Math.min(devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+ function layout(){dpr=Math.min(devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;if(!W||!H||!img.naturalWidth){src=null;return}cv.width=W*dpr;cv.height=H*dpr;
   const iw=img.naturalWidth,ih=img.naturalHeight;sc=Math.max(W/iw,H/ih);ox=(W-iw*sc)*FX;oy=(H-ih*sc)*FY;
   src=document.createElement('canvas');src.width=Math.round(iw*sc*dpr);src.height=Math.round(ih*sc*dpr);src.getContext('2d').drawImage(img,0,0,src.width,src.height);
   LY=document.createElement('canvas');LY.width=cv.width;LY.height=cv.height;LX=LY.getContext('2d');MK=document.createElement('canvas');MK.width=cv.width;MK.height=cv.height;{const m=MK.getContext('2d');m.filter='blur('+(2*dpr)+'px)';m.fillStyle='#000';RS.forEach(q=>{m.beginPath();q.poly.forEach(([x,y],k)=>{const X=ox*dpr+x*src.width,Y=oy*dpr+y*src.height;k?m.lineTo(X,Y):m.moveTo(X,Y)});m.closePath();m.fill()})}
   RS.forEach(q=>{q.N=Math.max(6,Math.round((q.x1-q.x0)*iw*sc/COL));q.d=new Float32Array(q.N);q.v=new Float32Array(q.N)});draw(0)}
- function draw(tm){ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(src,ox*dpr,oy*dpr);LX.globalCompositeOperation='source-over';LX.clearRect(0,0,LY.width,LY.height);for(R of RS){N=R.N;d=R.d;v=R.v;drawR(tm)}
+ function draw(tm){if(!src||!src.width||!src.height)return;ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(src,ox*dpr,oy*dpr);LX.globalCompositeOperation='source-over';LX.clearRect(0,0,LY.width,LY.height);for(R of RS){N=R.N;d=R.d;v=R.v;drawR(tm)}
   LX.globalAlpha=1;LX.globalCompositeOperation='destination-in';LX.drawImage(MK,0,0);ctx.globalCompositeOperation='soft-light';ctx.drawImage(LY,0,0);ctx.globalCompositeOperation='source-over'}
  function drawR(tm){
   const iw=src.width,ih=src.height,rx=ox*dpr+R.x0*iw,ry=oy*dpr+R.y0*ih,rw=(R.x1-R.x0)*iw,rh=(R.y1-R.y0)*ih,cw=rw/N,amb=reduce?0:Math.sin(tm/1500);
@@ -786,7 +818,7 @@ function wire(r){
   const setB=()=>{const on=f.classList.contains('lock');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'조명 끄기':'조명 켜기');b.querySelector('span').textContent=on?'ON':'OFF'};
   b.addEventListener('pointerdown',e=>e.stopPropagation());
   b.addEventListener('click',e=>{e.stopPropagation();const on=!f.classList.contains('lock');f.classList.toggle('lock',on);if(!on)f.classList.remove('on');setB()});
-  f.closest('.lit').querySelectorAll('[data-litpick]').forEach(t=>t.onclick=()=>{const x=LIT[+t.dataset.litpick];i0.src='/img/'+x[0]+'.jpg';i1.src='/img/'+x[1]+'.jpg';i0.alt=x[2]+' 조명 끈 모습';i1.alt=x[2]+' 조명 켠 모습';cap.textContent=x[2];f.classList.remove('lock','on');setB();f.closest('.lit').querySelectorAll('[data-litpick]').forEach(u=>u.setAttribute('aria-pressed',u===t))});});
+  f.closest('.lit').querySelectorAll('[data-litpick]').forEach(t=>t.onclick=()=>{const x=LIT[+t.dataset.litpick];i0.src=SRC(x[0]);i1.src=SRC(x[1]);i0.alt=x[2]+' 조명 끈 모습';i1.alt=x[2]+' 조명 켠 모습';cap.textContent=x[2];f.classList.remove('lock','on');setB();f.closest('.lit').querySelectorAll('[data-litpick]').forEach(u=>u.setAttribute('aria-pressed',u===t))});});
  r.querySelectorAll('[data-lt]').forEach(f=>{let t=null;const on=()=>f.classList.add('on'),off=()=>{clearTimeout(t);t=null;f.classList.remove('on')};
   f.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')on()});
   f.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')off()});
@@ -799,7 +831,7 @@ function wire(r){
   const go=()=>{clearInterval(tm);if(run)tm=setInterval(()=>{if(!document.body.contains(ks)){clearInterval(tm);return}nx()},6000)};go();
   if(pb){const upd=()=>{pb.textContent=run?'❙❙':'▶';pb.setAttribute('aria-pressed',String(!run));pb.setAttribute('aria-label',run?'슬라이드 일시정지':'슬라이드 재생')};upd();pb.onclick=()=>{run=!run;go();upd()}}}
  const ph=r.querySelector('[data-phil]');if(ph){const sp=[...ph.querySelectorAll('span')];const upd=()=>{const b=ph.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-b.top)/(innerHeight*.5)));sp.forEach((s,i)=>s.classList.toggle('on',i<p*sp.length+.5))};if(matchMedia('(prefers-reduced-motion:reduce)').matches)sp.forEach(s=>s.classList.add('on'));else{addEventListener('scroll',upd,{passive:true});upd()}}
- r.querySelectorAll('[data-form]').forEach(f=>{const t0=Date.now(),btn=f.querySelector('button[type=submit]'),bt=btn.textContent,box=f.nextElementSibling;const show=(a,b)=>{box.querySelector('[data-mt]').textContent=a;box.querySelector('[data-mb]').textContent=b;box.classList.add('on');box.scrollIntoView({block:'nearest'})};f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f),g=k=>(d.get(k)||'').toString().trim();if(!g('n'))return show('성함을 입력해 주세요','');if(!/^0\d{8,10}$/.test(g('p').replace(/\D/g,'')))return show('연락처를 다시 확인해 주세요','010-0000-0000 형식으로 입력해 주세요.');const m=[['단지·평형',(g('a')+' '+g('s')).trim()],['분야',g('k')],['희망 시기',g('t')],['예산',g('b')],['메시지',g('m')]].filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n');btn.disabled=true;btn.textContent='보내는 중…';fetch('https://script.google.com/macros/s/AKfycbzqxtP6tYTGIsjLdH_TWFhisn2u77UIPDrqCHa7RwJcGDU7AWaCWap_P9B0H7u07sNa/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({clientId:'hansndeco',name:g('n'),phone:g('p'),message:m,agree:!!d.get('agree'),website:g('website'),openedAt:t0,page:location.href})}).then(x=>x.json()).then(res=>{if(res.ok){f.reset();show('상담 신청이 접수되었습니다','대표님께 바로 알림이 갔습니다. 확인 후 곧 연락드리겠습니다.')}else show('전송하지 못했습니다',(res.error?res.error+' ':'')+'아래 전화나 네이버 예약으로 연락 주세요.')}).catch(()=>show('전송하지 못했습니다','잠시 후 다시 시도하시거나 아래 전화·네이버 예약으로 연락 주세요.')).finally(()=>{btn.disabled=false;btn.textContent=bt})})});
+ r.querySelectorAll('[data-form]').forEach(f=>{const t0=Date.now(),btn=f.querySelector('button[type=submit]'),bt=btn.textContent,box=f.nextElementSibling;const show=(a,b)=>{box.querySelector('[data-mt]').textContent=a;box.querySelector('[data-mb]').textContent=b;box.classList.add('on');box.scrollIntoView({block:'nearest'})};f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f),g=k=>(d.get(k)||'').toString().trim();if(!g('n'))return show('성함을 입력해 주세요','');if(!/^0\d{8,10}$/.test(g('p').replace(/\D/g,'')))return show('연락처를 다시 확인해 주세요','010-0000-0000 형식으로 입력해 주세요.');const m=[['단지·평형',(g('a')+' '+g('s')).trim()],['분야',g('k')],['희망 시기',g('t')],['예산',g('b')],['메시지',g('m')]].filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n');btn.disabled=true;btn.textContent='보내는 중…';const post=(u,o)=>fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(x=>x.json());const own=window.HD_API?post(window.HD_API,{action:'contact',nm:g('n'),ph:g('p'),apt:g('a'),py:g('s'),kind:g('k'),wh:g('t'),bd:g('b'),ms:g('m'),website:g('website'),t:t0,src:location.pathname}).catch(()=>({ok:false})):Promise.resolve({ok:false});Promise.all([post('https://script.google.com/macros/s/AKfycbzqxtP6tYTGIsjLdH_TWFhisn2u77UIPDrqCHa7RwJcGDU7AWaCWap_P9B0H7u07sNa/exec',{clientId:'hansndeco',name:g('n'),phone:g('p'),message:m,agree:!!d.get('agree'),website:g('website'),openedAt:t0,page:location.href}).catch(()=>({ok:false})),own]).then(([h,o])=>{const res=h.ok||o.ok?{ok:true}:h;if(res.ok){f.reset();show('상담 신청이 접수되었습니다','대표님께 바로 알림이 갔습니다. 확인 후 곧 연락드리겠습니다.')}else show('전송하지 못했습니다',(res.error?res.error+' ':'')+'아래 전화나 네이버 예약으로 연락 주세요.')}).catch(()=>show('전송하지 못했습니다','잠시 후 다시 시도하시거나 아래 전화·네이버 예약으로 연락 주세요.')).finally(()=>{btn.disabled=false;btn.textContent=bt})})});
 }
 let navY=0,navEl=null;
 function setupNav(){navEl=app.querySelector('header.nav');if(!navEl)return;const pos=getComputedStyle(navEl).position;
@@ -815,7 +847,7 @@ function render(){
  else{const M=V[v];
   const nv=()=>M.nav2?M.nav2():v==='d'?M.nav(1):M.nav();
   if(pg==='youtube')html=nv()+ytPage()+foot;else if(pg==='instagram')html=nv()+igPage()+foot;else if(pg==='works')html=M.works();else if(pg==='reviews')html=M.reviews();else if(pg==='contact')html=M.contact();else if(pg==='about')html=M.about();
-  else if(P[pg])html=M.project(pg);else html=M.home();
+  else if(P[pg])html=M.project(pg);else if(pg==='home')html=M.home();else html=nv()+'<main class="wrap" style="padding:120px 0;text-align:center"><h1>페이지를 찾을 수 없습니다</h1><p><a href="/">한스앤데코 홈으로 가기</a></p></main>'+foot;
   html=`<div class="v${v}">${html}</div>`;}
  if(ytm.classList.contains('on'))ytClose();app.innerHTML=html;app.querySelectorAll('a[href^="#a"]').forEach(x=>{const k=x.getAttribute('href');if(/^#a(-|$)/.test(k)){const id=k.slice(3);x.setAttribute('href',k==='#a'?'/':P[id]?'/works/'+id+'/':'/'+id+'/')}});wire(app);setupNav();lb.classList.remove('on');window.scrollTo(0,0);
 }
@@ -824,7 +856,13 @@ const isSite=()=>true;
 function plHide(d){clearTimeout(plT);plT=setTimeout(()=>pl.classList.remove('on'),d)}
 function plShow(){clearTimeout(plT);pl.classList.remove('on');void pl.offsetWidth;pl.classList.add('on')}
 if(0)addEventListener('hashchange',()=>{if(isSite()){plShow();setTimeout(()=>{render();plHide(350)},150)}else{pl.classList.remove('on');render()}});
-{const o=(location.hash||'').slice(1);if(location.pathname==='/'&&o&&(['works','about','reviews','contact','youtube','instagram'].includes(o)||P[o])){location.replace(P[o]?'/works/'+o+'/':'/'+o+'/')}}render();if(isSite())plHide(650);else pl.classList.remove('on');
+// 관리자 페이지 미리보기·서버 내용 연결용
+const DEF0=JSON.parse(JSON.stringify({tx:T,steps:STEPS,P,order:ORDER,cats:CATS,lit:LIT,hero:HA,faq:FAQ}));
+const setCT=c=>{c=c&&typeof c==='object'?c:{};const d=JSON.parse(JSON.stringify(DEF0));applyCT(Object.assign(d,c,{tx:Object.assign(d.tx,c.tx||{})}))};
+const go=r=>{history.replaceState(null,'','/'+(r?(P[r]?'works/'+r:r)+'/':'')+location.search);render()};
+window.HD_DEF=()=>JSON.parse(JSON.stringify(DEF0));
+window.HD_PREVIEW=(c,r,sel)=>{setCT(c);if(r!=null)go(r);else render();if(sel)setTimeout(()=>{const el=document.querySelector(sel);if(el){el.scrollIntoView({block:'center'});el.classList.add('hd-hl');setTimeout(()=>el.classList.remove('hd-hl'),1600)}},120)};
+{const o=(location.hash||'').slice(1);if(location.pathname==='/'&&o&&(['works','about','reviews','contact','youtube','instagram'].includes(o)||P[o])){location.replace(P[o]?'/works/'+o+'/':'/'+o+'/')}}const API_URL='',CK='hd_ct_v1',PV=/[?&]preview/.test(location.search);window.HD_API=API_URL;const getJ=(u,n=3,d=600)=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>n>1?new Promise(r=>setTimeout(r,d)).then(()=>getJ(u,n-1,d*1.6)):Promise.reject(e));if(PV){document.documentElement.classList.add('pv');document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(!a||a.target)return;e.preventDefault();const g=a.getAttribute('href').split('/').filter(Boolean);go(g[0]==='works'&&g[1]?g[1]:(g[0]||''))},true);render();plHide(300)}else{let cur=null;try{cur=localStorage.getItem(CK)}catch(e){}if(cur){try{setCT(JSON.parse(cur))}catch(e){cur=null}}render();plHide(650);if(API_URL)getJ(API_URL+'?action=content').then(c=>{const t=JSON.stringify(c||{});if(t!==cur){try{localStorage.setItem(CK,t)}catch(e){}const y=scrollY;setCT(c);render();scrollTo(0,y)}}).catch(()=>{})}if(0){}else pl.classList.remove('on');
 }
 
 </script>
