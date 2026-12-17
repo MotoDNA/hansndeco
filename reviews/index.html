@@ -196,6 +196,20 @@ header.nav.fl.hid{transform:translateY(-100%)}
 .steps b{display:block;font-weight:500;font-size:18px;margin-bottom:6px}
 .steps p{margin:0;font-size:15px;opacity:.75}
 @media(max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hist{display:grid;grid-template-columns:120px 1fr;border-top:1px solid var(--line)}
+.hist>div{display:contents}
+.hist b{font-family:'Noto Serif KR',serif;font-weight:500;font-size:22px;padding:18px 0;border-bottom:1px solid var(--line)}
+.hist ul{list-style:none;margin:0;padding:18px 0;border-bottom:1px solid var(--line)}
+.hist li{font-size:16px;line-height:1.9}
+.hist li small{color:var(--mute);margin-left:6px;font-size:13px}
+.pjs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px}
+.pj figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:#eee}
+.pj figure img{width:100%;height:100%;object-fit:cover;display:block}
+.pj h3{font-size:18px;font-weight:500;margin:14px 0 6px}
+.pj p{margin:0;font-size:14px;line-height:1.7;color:var(--mute)}
+.sec-lead{color:var(--mute);margin:-6px 0 26px;font-size:15px}
+@media(max-width:900px){.pjs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pjs{grid-template-columns:1fr}.hist{grid-template-columns:72px 1fr}.hist b{font-size:18px}}
 .foot{padding-block:40px;font-size:13px;line-height:1.9;display:flex;align-items:center;gap:22px}
 .foot-t{opacity:.7}
 .foot-lg{width:64px;height:64px;flex:0 0 auto;display:block}
@@ -584,6 +598,10 @@ const ov=id=>`<span class="ov">${logo}<span class="nm">${P[id].name}</span><span
 const tiles=(v)=>`<div class="grid">${ORDER.map(id=>`<button class="tile" data-lb="${P[id].cover}" data-id="${id}" data-v="${v}" aria-label="${P[id].name} 사진 크게 보기">${im(P[id].cover,P[id].name)}${ov(id)}</button>`).join('')}</div>`;
 const tmpNote='';
 const facts=()=>`<div class="facts"><div><small>분야</small><strong>${tx('field')}</strong></div><div><small>쇼룸</small><strong>${ADDR}</strong></div><div><small>상담 전화</small><strong>${TEL}</strong></div><div><small>경력</small><strong>${tx('career')}</strong><small>대표 한승희</small></div></div>`;
+const HIST=[['2026',[['서울 디애스턴 한남','모델하우스'],['인천 김포 한강 힐스테이트','홈스타일링'],['경기 대방디에트르 더 퍼스트','홈스타일링']]],['2025',[['경기 용인 모스만코트 타운하우스','모델하우스'],['서울 방배 THE H','모델하우스'],['서울 두오모 · 비앤비 이탈리아 플래그십','브랜드 쇼룸'],['경기 일산 위브더제니스','홈스타일링'],['서울 송파 포디움','모델하우스']]],['2024',[['울산 N펠리체','모델하우스']]],['2023',[['울산 남외동 서희스타힐스 스마트시티','홍보관']]],['2022',[['인천 만수 서해그랑블','모델하우스']]]];
+const PROJ=[['pj01','디애스턴 한남','서울 용산구 한남동','2026.3','168세대'],['pj02','모스만코트 타운하우스 A','경기 용인시 수지구','2025.8','11세대'],['pj03','모스만코트 타운하우스 B','경기 용인시 수지구','2025.8','11세대'],['pj04','두오모 · 비앤비 이탈리아 플래그십','서울 강남구 논현동','2025.7','브랜드 쇼룸'],['pj05','방배 THE H','서울 서초구 방배동','2025.1','1,244세대 · 현대건설'],['pj06','송파 포디움 84','서울 송파구 오금동','2025.1','596세대'],['pj07','송파 포디움 59','서울 송파구 오금동','2025.1','596세대'],['pj08','울산 N펠리체','울산 울주군 청량읍','2024.8','392세대'],['pj09','울산 서희스타힐스','울산 중구 남외동','2023.10','555세대 · 서희건설']];
+const hist=()=>`<div class="hist">${HIST.map(([y,l])=>`<div><b>${y}</b><ul>${l.map(([n,t])=>`<li>${esc(n)}<small>${esc(t)}</small></li>`).join('')}</ul></div>`).join('')}</div>`;
+const projs=()=>`<div class="pjs">${PROJ.map(([k,n,w,y,z])=>`<div class="pj"><figure>${im(k,n+' 모델하우스 홈스타일링')}</figure><h3>${esc(n)}</h3><p>${esc(w)} · ${esc(y)}<br>${esc(z)}</p></div>`).join('')}</div>`;
 const steps=()=>`<div class="steps">${STEPS.map(([b,d])=>`<div><b>${esc(b)}</b><p>${esc(d)}</p></div>`).join('')}</div>`;
 const aboutTxt=()=>String(T.about).split(/\n\s*\n/).map(x=>`<p>${esc(x).replace(/\n/g,'<br>')}</p>`).join('')+`<p class="note">${tx('aboutNote')}</p>`;
 const form=(v)=>`<form class="form" data-form>
@@ -741,7 +759,7 @@ const CATS=[
  {no:'01',t:'커튼 · 블라인드',d:'창의 비례와 빛이 드는 방향, 창밖의 풍경까지 읽고 원단과 주름, 길이를 정합니다. 천장에서 바닥까지 이어지는 쉬어·암막 커튼과 블라인드를 맞춤 제작해 시공합니다.',g:['n43','c01','n09','n21','n44','c02','n37','n41','n23','c03','n33','n47','n39','n19','n29']},
  {no:'02',t:'가구 · 홈데코',d:'가구의 조형과 소재의 대비, 베딩과 쿠션의 질감까지 함께 고릅니다. 하나의 스타일에 머물지 않고, 서로 다른 요소가 조화를 이루도록 배치를 제안합니다.',g:['n01','n38','n35','n16','n30','n49','n11','n28','n32','n18','n26','n13']},
  {no:'03',t:'인테리어 컨설팅',d:'마감재와 컬러, 조명, 가구 배치, 생활 동선까지 집 전체를 하나의 흐름으로 설계합니다. 공간의 완성도를 넘어 생활의 완성도를 높이는 라이프스타일 공간 컨설팅입니다.',g:['n07','n46','n42','n02','n45','n14','n05','n15','n12','n48','n17','n40']},
- {no:'04',t:'모델하우스 유닛',d:'성공적인 분양은 모델하우스에서 시작됩니다. 공간을 먼저 이해하고 가구와 패브릭, 소품까지 맞춰 연출하는 체험형 홈스타일링으로 분양의 가치를 완성합니다. 디애스턴 한남, 방배 THE H, 송파 포디움, 모스만코트 타운하우스 등의 모델하우스를 진행했습니다.',g:['m01','m02','m03','m04','m05','m06','m07','m08','m09']}];
+ {no:'04',t:'모델하우스 유닛',d:'성공적인 분양은 모델하우스에서 시작됩니다. 공간을 먼저 이해하고 가구와 패브릭, 소품까지 맞춰 연출하는 체험형 홈스타일링으로 분양의 가치를 완성합니다. 2022년부터 디애스턴 한남, 방배 THE H(현대건설), 송파 포디움, 모스만코트 타운하우스, 울산 N펠리체, 울산 서희스타힐스 홍보관(서희건설), 인천 서해그랑블 등의 모델하우스와 홍보관을 진행했습니다.',g:['m01','m02','m03','m04','m05','m06','m07','m08','m09']}];
 const cats=()=>`<div class="cats">${CATS.map((c,ci)=>`<div class="cat" data-lbscope><div class="cat-h"><span class="no">${c.no}</span><h3>${c.t}</h3><p>${c.d}</p><div class="cat-nav"><button type="button" data-cp aria-label="${c.t} 이전 사진">←</button><button type="button" data-cn aria-label="${c.t} 다음 사진">→</button></div></div>
 <div class="cat-sl" data-catsl>${c.g.map((k,i)=>`<button type="button" data-lb="${k}" data-cat="${ci}" aria-label="${c.t} 사진 ${i+1} 크게 보기">${im(k,c.t+' 작업 사진 '+(i+1))}</button>`).join('')}</div></div>`).join('')}</div>`;
 const LIT=[['L1off','L1on','카멜 소파 거실'],['n08','n09','카멜 레더 리빙'],['L2off','L2on','거실 TV 벽과 쉬어 커튼'],['n27','n28','월넛 다이닝 룸'],['n37','n38','월넛 & 마블 스위트']];
@@ -772,7 +790,7 @@ const A={
  <section class="wrap"><h2>진행 순서</h2>${steps()}</section>
  <section class="end wrap"><h2>상담 신청</h2><p>${tx('endTxt')}</p><a class="btn cta" href="#a-contact">${CTA}</a></section>`+foot},
  works(){return this.nav()+`<section class="wrap"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:28px">Our Service</h1>${cats()}<h2 style="margin-top:clamp(64px,8vw,110px)">현장별로 보기</h2>${tiles('a')}<div style="margin-top:16px">${tmpNote}</div></section>`+foot},
- about(){return this.nav()+`<section class="wrap"><div class="about"><div class="ab-pic">${im('n32','월넛 다이닝과 쉬어 커튼',false)}<img class="ab-badge" src="/img/hans-deco-circle.svg" alt="" aria-hidden="true"></div><div><h1 class="big" style="font-family:'Noto Serif KR',serif;font-size:clamp(26px,3vw,40px);margin-bottom:20px">한스앤데코 소개</h1>${aboutTxt()}</div></div></section><section class="wrap">${facts()}</section><section class="wrap"><h2>진행 순서</h2>${steps()}</section>`+foot},
+ about(){return this.nav()+`<section class="wrap"><div class="about"><div class="ab-pic">${im('n32','월넛 다이닝과 쉬어 커튼',false)}<img class="ab-badge" src="/img/hans-deco-circle.svg" alt="" aria-hidden="true"></div><div><h1 class="big" style="font-family:'Noto Serif KR',serif;font-size:clamp(26px,3vw,40px);margin-bottom:20px">한스앤데코 소개</h1>${aboutTxt()}</div></div></section><section class="wrap">${facts()}</section><section class="wrap" id="projects"><h2>주요 프로젝트</h2><p class="sec-lead">모델하우스와 브랜드 쇼룸에서 공간을 먼저 이해하고, 가구와 패브릭, 소품까지 맞춰 연출했습니다.</p>${projs()}</section><section class="wrap" id="history"><h2>연혁</h2>${hist()}</section><section class="wrap"><h2>진행 순서</h2>${steps()}</section>`+foot},
  contact(){return this.nav()+`<section class="wrap" style="max-width:900px"><h1 style="font-family:'Noto Serif KR',serif;font-size:clamp(28px,3.4vw,46px);margin-bottom:12px">상담 신청</h1><p class="note" style="margin:0 0 28px">쇼룸 ${ADDR} · ${TEL} · <a href="#dir" data-jump>오시는 길</a></p>${form('a')}${faqSec()}${dir}</section>`+foot},
  reviews(){return reviewsPage('a',this.nav())},
  project(id){return this.nav()+projectBody('a',id)+foot}
