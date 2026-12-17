@@ -183,7 +183,7 @@ textarea{resize:vertical;min-height:84px}
 var API_URL='https://script.google.com/macros/s/AKfycbzH0pqGbVDZrm0HHHhM3tFB_4J38mQU4k-ZaaPbc4mWeTqL030fR31TocFT9zAk01m5/exec';
 var HUB='https://script.google.com/macros/s/AKfycbzqxtP6tYTGIsjLdH_TWFhisn2u77UIPDrqCHa7RwJcGDU7AWaCWap_P9B0H7u07sNa/exec',HUB_ID='hansndeco';
 var REQ_URL='https://motodna.github.io/onemill-request/?c=cf9596bf50d67442';
-var IMGS=["L1off", "L1on", "L2off", "L2on", "h1", "h2", "h3", "n01", "n02", "n05", "n06", "n07", "n08", "n09", "n10", "n11", "n12", "n13", "n14", "n15", "n16", "n17", "n18", "n19", "n20", "n21", "n23", "n26", "n27", "n28", "n29", "n30", "n31", "n32", "n33", "n34", "n35", "n37", "n38", "n39", "n40", "n41", "n42", "n43", "n44", "n45", "n46", "n47", "n48", "n49"];
+var IMGS=["L1off", "L1on", "L2off", "L2on", "h1", "h2", "h3", "m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "n01", "n02", "n05", "n06", "n07", "n08", "n09", "n10", "n11", "n12", "n13", "n14", "n15", "n16", "n17", "n18", "n19", "n20", "n21", "n23", "n26", "n27", "n28", "n29", "n30", "n31", "n32", "n33", "n34", "n35", "n37", "n38", "n39", "n40", "n41", "n42", "n43", "n44", "n45", "n46", "n47", "n48", "n49"];
 var PRACTICE=!API_URL||!/(^|\.)hansndeco\.kr$/.test(location.hostname);
 var PW='',DEF=null,SAVED={},DRAFT={},VIEW='home',EDIT=null,pvReady=false,inboxN=0;
 var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
@@ -326,7 +326,7 @@ $('#save').addEventListener('click',function(){var b=this;b.disabled=true;b.text
 var MENU=[
  ['home','한눈에 보기','바꾼 기록과 자주 하는 일',''],
  ['hero','메인 슬라이드','첫 화면에 넘어가는 큰 사진','HOME'],
- ['service','Our Service','분야별 사진 줄 (커튼·가구·컨설팅)','HOME'],
+ ['service','Our Service','분야별 사진 줄 (커튼·가구·컨설팅·모델하우스)','HOME'],
  ['lighting','Lighting','조명 켜기·끄기 사진 짝','HOME'],
  ['texts','홈페이지 문구','첫 화면 한 줄·소개 글·진행 순서','ABOUT'],
  ['works','작업 사례','현장별 사진과 소개 글','WORKS'],
