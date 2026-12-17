@@ -43,7 +43,8 @@ textarea{resize:vertical;min-height:84px}
 .side .top b{display:block;font-size:15px;letter-spacing:.02em}
 .side .top small{color:#B9B39F;font-size:12px}
 .nav{flex:1;overflow:auto;padding:6px 8px}
-.nav a{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:9px;color:#EDE8DC;text-decoration:none;font-size:14px}
+.nav .ng{font-size:10.5px;letter-spacing:.16em;color:#A9AD98;padding:10px 12px 2px;font-weight:700}
+.nav a{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:9px;color:#EDE8DC;text-decoration:none;font-size:14px}
 .nav a:hover{background:rgba(255,255,255,.07)}
 .nav a[aria-current=page]{background:#F2EDE2;color:#2F322B;font-weight:700}
 .nav .badge{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#E8892B;color:#fff;font-size:11px;display:inline-flex;align-items:center;justify-content:center}
@@ -118,6 +119,7 @@ textarea{resize:vertical;min-height:84px}
  .side{flex-direction:row;align-items:center;overflow:hidden}
  .side .top,.side .foot{display:none}
  .nav{display:flex;overflow-x:auto;padding:8px;gap:2px}
+ .nav .ng{display:none}
  .nav a{white-space:nowrap;padding:8px 10px;font-size:13px}
  .reqwrap{padding:8px 8px 8px 0;display:flex;align-items:center}
  .reqbtn{min-height:38px;padding:0 14px;font-size:13px;white-space:nowrap}
@@ -180,7 +182,7 @@ textarea{resize:vertical;min-height:84px}
 'use strict';
 var API_URL='https://script.google.com/macros/s/AKfycbzH0pqGbVDZrm0HHHhM3tFB_4J38mQU4k-ZaaPbc4mWeTqL030fR31TocFT9zAk01m5/exec';
 var HUB='https://script.google.com/macros/s/AKfycbzqxtP6tYTGIsjLdH_TWFhisn2u77UIPDrqCHa7RwJcGDU7AWaCWap_P9B0H7u07sNa/exec',HUB_ID='hansndeco';
-var REQ_URL='';
+var REQ_URL='https://motodna.github.io/onemill-request/?c=cf9596bf50d67442';
 var IMGS=["L1off", "L1on", "L2off", "L2on", "h1", "h2", "h3", "n01", "n02", "n05", "n06", "n07", "n08", "n09", "n10", "n11", "n12", "n13", "n14", "n15", "n16", "n17", "n18", "n19", "n20", "n21", "n23", "n26", "n27", "n28", "n29", "n30", "n31", "n32", "n33", "n34", "n35", "n37", "n38", "n39", "n40", "n41", "n42", "n43", "n44", "n45", "n46", "n47", "n48", "n49"];
 var PRACTICE=!API_URL||!/(^|\.)hansndeco\.kr$/.test(location.hostname);
 var PW='',DEF=null,SAVED={},DRAFT={},VIEW='home',EDIT=null,pvReady=false,inboxN=0;
@@ -322,27 +324,30 @@ $('#save').addEventListener('click',function(){var b=this;b.disabled=true;b.text
 
 /* ---------- 메뉴 ---------- */
 var MENU=[
- ['home','한눈에 보기','바꾼 기록과 자주 하는 일'],
- ['hero','메인 슬라이드','첫 화면에 넘어가는 큰 사진'],
- ['texts','홈페이지 문구','첫 화면·소개·진행 순서 글'],
- ['service','Our Service','분야별 사진 줄 (커튼·가구·컨설팅)'],
- ['lighting','Lighting','조명 켜기·끄기 사진 짝'],
- ['works','작업 사례','현장별 사진과 소개 글'],
- ['reviews','리뷰','고객이 쓴 리뷰 숨기기·삭제'],
- ['faq','자주 묻는 질문','상담 페이지 아래 질문과 답'],
- ['inbox','받은 상담','홈페이지로 들어온 상담 신청'],
- ['alert','상담 알림','상담이 들어오면 카톡·문자를 받을 번호'],
- ['request','자동수정요청','디자인·기능 수정을 제작사(디엔에이랩스)에 요청하기'],
- ['pw','비밀번호 설정','관리자 비밀번호 바꾸기']];
-function drawNav(){$('#nav').innerHTML=MENU.map(function(m){if(m[0]==='request')return '';
-  return '<a href="#'+m[0]+'"'+(VIEW===m[0]?' aria-current="page"':'')+'><span>'+esc(m[1])+'</span>'+(m[0]==='inbox'&&inboxN?'<span class="badge" aria-label="새 상담 '+inboxN+'건">'+inboxN+'</span>':'')+'</a>';}).join('');
+ ['home','한눈에 보기','바꾼 기록과 자주 하는 일',''],
+ ['hero','메인 슬라이드','첫 화면에 넘어가는 큰 사진','HOME'],
+ ['service','Our Service','분야별 사진 줄 (커튼·가구·컨설팅)','HOME'],
+ ['lighting','Lighting','조명 켜기·끄기 사진 짝','HOME'],
+ ['texts','홈페이지 문구','첫 화면 한 줄·소개 글·진행 순서','ABOUT'],
+ ['works','작업 사례','현장별 사진과 소개 글','WORKS'],
+ ['reviews','리뷰','고객이 쓴 리뷰 숨기기·삭제','REVIEWS'],
+ ['youtube','유튜브','채널에 올린 쇼츠가 자동으로 올라와요','YOUTUBE'],
+ ['instagram','인스타그램','인스타 게시물이 자동으로 올라와요','INSTAGRAM'],
+ ['faq','자주 묻는 질문','상담 페이지 아래 질문과 답','CONTACT'],
+ ['inbox','받은 상담','홈페이지로 들어온 상담 신청','CONTACT'],
+ ['alert','상담 알림','상담이 들어오면 카톡·문자를 받을 번호','CONTACT'],
+ ['request','자동수정요청','디자인·기능 수정을 제작사(디엔에이랩스)에 요청하기',''],
+ ['pw','비밀번호 설정','관리자 비밀번호 바꾸기','설정']];
+function drawNav(){var g0=null;$('#nav').innerHTML=MENU.map(function(m){if(m[0]==='request')return '';
+  var gh='';if(m[3]&&m[3]!==g0){gh='<div class="ng">'+esc(m[3])+'</div>';}g0=m[3];
+  return gh+'<a href="#'+m[0]+'"'+(VIEW===m[0]?' aria-current="page"':'')+'><span>'+esc(m[1])+'</span>'+(m[0]==='inbox'&&inboxN?'<span class="badge" aria-label="새 상담 '+inboxN+'건">'+inboxN+'</span>':'')+'</a>';}).join('');
   var rb=$('#reqBtn');if(VIEW==='request')rb.setAttribute('aria-current','page');else rb.removeAttribute('aria-current');}
 function route(){var h=location.hash.slice(1)||'home',p=h.split('/');VIEW=p[0];EDIT=p[1]||null;
   if(!MENU.some(function(m){return m[0]===VIEW;}))VIEW='home';
   if(VIEW==='request'&&!REQ_URL)VIEW='home';
   drawNav();draw();$('.body')&&($('#body').scrollTop=0);}
 function draw(){var m=MENU.filter(function(x){return x[0]===VIEW;})[0];$('#vt').textContent=m[1];$('#vd').textContent=m[2];err('');
-  $('#savebar').style.display=(['inbox','alert','pw','request','reviews'].indexOf(VIEW)>=0)?'none':'';
+  $('#savebar').style.display=(['inbox','alert','pw','request','reviews','youtube','instagram'].indexOf(VIEW)>=0)?'none':'';
   var b=$('#body');try{V[VIEW](b);}catch(e){console.error(e);err('화면을 그리다 문제가 생겼어요. 새로 고침(Ctrl+Shift+R) 해 주세요.');}}
 function up(arr,i,d){var j=i+d;if(j<0||j>=arr.length)return;var t=arr[i];arr[i]=arr[j];arr[j]=t;}
 function ordBtns(i,n,tag){return '<div class="ord"><button type="button" data-'+tag+'="'+i+'|-1" aria-label="위로"'+(i?'':' disabled')+'>▲</button><button type="button" data-'+tag+'="'+i+'|1" aria-label="아래로"'+(i<n-1?'':' disabled')+'>▼</button></div>';}
@@ -569,6 +574,13 @@ V.pw=function(b){
   where('',null);};
 
 /* 자동수정요청 */
+
+/* 유튜브·인스타그램: 자동으로 가져오는 메뉴 (고칠 것 없음, 안내만) */
+function feedView(b,kind){var yt=kind==='youtube',url=yt?'https://www.youtube.com/channel/UCgYlxmfBTRQOOHpkGVNFS5Q/shorts':'https://www.instagram.com/hans_n_deco/';
+ b.innerHTML='<div class="card"><h3>'+(yt?'유튜브':'인스타그램')+'</h3><p class="hint">'+(yt?'유튜브 채널에 쇼츠를 올리시면 1시간 안에 홈페이지 YouTube 메뉴에 자동으로 올라와요. 여기서 따로 고칠 것은 없어요.':'인스타그램 @hans_n_deco 에 올리신 게시물이 홈페이지 Instagram 메뉴에 보여요. 여기서 따로 고칠 것은 없어요.')+'</p><a class="btn" href="'+url+'" target="_blank" rel="noopener">'+(yt?'유튜브 채널 열기':'인스타그램 열기')+'</a></div>';
+ where(kind);}
+V.youtube=function(b){feedView(b,'youtube');};
+V.instagram=function(b){feedView(b,'instagram');};
 V.request=function(b){
   b.innerHTML='<div class="card"><h3>자동수정요청</h3><p class="hint">글·사진·작업 사례처럼 왼쪽 메뉴에서 직접 고칠 수 있는 것은 바로 고치시면 됩니다. 색·배치·메뉴 구성처럼 직접 못 고치는 것은 여기서 제작사(디엔에이랩스)에 요청해 주세요.</p><a class="btn" href="'+esc(REQ_URL)+'" target="_blank" rel="noopener" id="reqNew">새 창으로 열기</a></div><iframe id="reqFrame" title="수정요청 접수" src="'+esc(REQ_URL)+'" style="width:100%;height:860px;border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>';
   var REQ_ORIGIN='https://motodna.github.io',REQ_C=(REQ_URL.match(/[?&]c=([^&#]+)/)||[])[1]||'',reqPw=null,fr=$('#reqFrame',b),wins=[];
