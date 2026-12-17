@@ -760,7 +760,7 @@ const lit=()=>`<section class="wrap lit"><h2>Lighting</h2><p class="note">${tx('
 <figure class="lt lt-big" data-lt data-litfig tabindex="0" aria-label="조명 켜고 끄기 비교 사진"><img src="${SRC(LIT[0][0])}" alt="${LIT[0][2]} 조명 끈 모습" loading="lazy"><img src="${SRC(LIT[0][1])}" alt="${LIT[0][2]} 조명 켠 모습" loading="lazy"><figcaption>${LIT[0][2]}</figcaption><button type="button" class="bulb" data-bulb aria-pressed="false" aria-label="조명 켜기">${BULB}<span>OFF</span></button><span class="lt-hint"><span class="pc">마우스를 올리면 조명이 켜집니다</span><span class="mo">0.5초 꾹 누르면 조명이 켜집니다</span></span></figure>
 <div class="lit-th">${LIT.map((x,i)=>`<button type="button" data-litpick="${i}" aria-pressed="${i?'false':'true'}" aria-label="${x[2]} 보기"><img src="${SRC(x[1])}" alt="" loading="lazy"></button>`).join('')}</div></section>`;
 // ---------- 시안 A ----------
-const HA=['h1','h2','h3'];
+const HA=['h4','h5','h6','h1','h2','h3'];
 const A={
  nav:()=>`<header class="nav wrap"><a class="wm" href="#a"><img class="lg-g" src="/img/hans-deco-line-green.svg" alt="HANS &amp; DECO 한스앤데코"><img class="lg-c" src="/img/hans-deco-line-cream.svg" alt="" aria-hidden="true"></a>${menu('a')}</header>`,
  home(){return this.nav()+`<div class="wrap"><div class="hero" data-hero><div class="sl">${HA.map((k,i)=>`<img src="${SRC(k)}" alt="한스앤데코 대표 사진 ${i+1}" class="${i?'':'on'}"${i>1?' loading="lazy"':''} decoding="async">`).join('')}<div class="hdots">${HA.map((k,i)=>`<button type="button" data-hd="${i}" aria-label="${i+1}번째 사진" aria-current="${i?'false':'true'}"></button>`).join('')}</div></div>
