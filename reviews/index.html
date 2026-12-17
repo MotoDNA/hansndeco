@@ -222,6 +222,7 @@ header.nav.fl.hid{transform:translateY(-100%)}
 .bz{position:relative;aspect-ratio:941/1672;max-height:86vh;justify-self:end;width:100%;overflow:hidden;background:#ddd8cf;touch-action:pan-y;cursor:grab}
 .bz img,.bz canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 .bz.ready img{visibility:hidden}
+.bz canvas.bz-gl{z-index:0}.bz.gl canvas:not(.bz-gl){z-index:1;mix-blend-mode:soft-light}
 .bz-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:30px;background:rgba(255,255,255,.82);backdrop-filter:blur(6px);font-size:13px;color:#33352c;pointer-events:none;transition:opacity .6s}
 .bz-hint i{width:22px;height:10px;border-radius:10px;border:1.5px solid #5E6349;position:relative}
 .bz-hint i::after{content:"";position:absolute;top:1px;left:2px;width:5px;height:5px;border-radius:50%;background:#5E6349;animation:bzh 1.6s ease-in-out infinite}
@@ -826,8 +827,37 @@ function wireBreeze(box){
   const iw=img.naturalWidth,ih=img.naturalHeight;sc=Math.max(W/iw,H/ih);ox=(W-iw*sc)*FX;oy=(H-ih*sc)*FY;
   src=document.createElement('canvas');src.width=Math.round(iw*sc*dpr);src.height=Math.round(ih*sc*dpr);src.getContext('2d').drawImage(img,0,0,src.width,src.height);
   LY=document.createElement('canvas');LY.width=cv.width;LY.height=cv.height;LX=LY.getContext('2d');MK=document.createElement('canvas');MK.width=cv.width;MK.height=cv.height;{const m=MK.getContext('2d');m.filter='blur('+(2*dpr)+'px)';m.fillStyle='#000';RS.forEach(q=>{m.beginPath();q.poly.forEach(([x,y],k)=>{const X=ox*dpr+x*src.width,Y=oy*dpr+y*src.height;k?m.lineTo(X,Y):m.moveTo(X,Y)});m.closePath();m.fill()})}
-  RS.forEach(q=>{q.N=Math.max(6,Math.round((q.x1-q.x0)*iw*sc/COL));q.d=new Float32Array(q.N);q.v=new Float32Array(q.N)});draw(0)}
- function draw(tm){if(!src||!src.width||!src.height)return;ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(src,ox*dpr,oy*dpr);LX.globalCompositeOperation='source-over';LX.clearRect(0,0,LY.width,LY.height);for(R of RS){N=R.N;d=R.d;v=R.v;drawR(tm)}
+  RS.forEach(q=>{q.N=Math.max(6,Math.round((q.x1-q.x0)*iw*sc/COL));q.d=new Float32Array(q.N);q.v=new Float32Array(q.N)});glSetup();draw(0)}
+
+ /* 바람 흔들림: 위(커튼 봉)는 고정, 아래로 갈수록 천천히 좌우로 흔들림(참고 영상 방식) */
+ let GL=null,gp,gu={},gtx,gmk,gl,gust=0;
+ function glSetup(){
+  if(reduce)return;
+  try{
+   if(!gl){const c=document.createElement('canvas');c.className='bz-gl';c.setAttribute('aria-hidden','true');gl=c.getContext('webgl',{premultipliedAlpha:false,antialias:false});if(!gl)return;box.insertBefore(c,cv);
+    const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
+    gp=gl.createProgram();gl.attachShader(gp,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+    gl.attachShader(gp,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform sampler2D T,M;uniform vec2 V,O,S;uniform vec4 A,B;uniform float t,g,dp;
+float w(vec4 r,vec2 p){return smoothstep(0.,.08,(p.x-r.x)/(r.z-r.x))*smoothstep(0.,.08,(r.z-p.x)/(r.z-r.x));}
+vec2 sway(vec4 r,vec2 p,float ph){float yn=clamp((p.y-r.y)/(r.w-r.y),0.,1.);float a=pow(yn,1.6)*(1.+g)*dp;float xs=p.x/dp;
+ float s1=sin(6.2832*t/3.4+ph+xs*.012+yn*1.3),s2=sin(6.2832*t/5.3+ph*1.7-xs*.021+yn*2.2),s3=sin(6.2832*t/2.1+xs*.05+yn*3.);
+ return vec2(a*(3.2*s1+1.6*s2+.5*s3),a*(.45*s2))*w(r,p);}
+void main(){vec2 p=vec2(gl_FragCoord.x,V.y-gl_FragCoord.y);float m=texture2D(M,p/V).a;vec2 d=(sway(A,p,0.)+sway(B,p,1.9))*m;
+ vec2 u=(p-d-O)/S;gl_FragColor=texture2D(T,clamp(u,vec2(0.),vec2(1.)));}`));
+    gl.linkProgram(gp);gl.useProgram(gp);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    const al=gl.getAttribLocation(gp,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+    'T M V O S A B t g dp'.split(' ').forEach(k=>gu[k]=gl.getUniformLocation(gp,k));
+    const tx=()=>{const o=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,o);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);return o};gtx=tx();gmk=tx();}
+   const c=gl.canvas;c.width=cv.width;c.height=cv.height;gl.viewport(0,0,c.width,c.height);
+   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,gtx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
+   gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,gmk);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,MK);
+   gl.uniform1i(gu.T,0);gl.uniform1i(gu.M,1);gl.uniform2f(gu.V,c.width,c.height);gl.uniform2f(gu.O,ox*dpr,oy*dpr);gl.uniform2f(gu.S,src.width,src.height);gl.uniform1f(gu.dp,dpr*Math.min(1.4,Math.max(.7,W/520)));
+   const r=q=>[ox*dpr+q.x0*src.width,oy*dpr+q.y0*src.height,ox*dpr+q.x1*src.width,oy*dpr+q.y1*src.height];gl.uniform4fv(gu.A,r(RS[0]));gl.uniform4fv(gu.B,r(RS[1]));
+   GL=gl;box.classList.add('gl');
+  }catch(e){GL=null;box.classList.remove('gl');if(gl&&gl.canvas.parentNode)gl.canvas.remove();gl=null}
+ }
+ function glDraw(tm){gl.uniform1f(gu.t,tm/1000);gl.uniform1f(gu.g,gust);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gust*=.985}
+ function draw(tm){if(!src||!src.width||!src.height)return;ctx.setTransform(1,0,0,1,0,0);if(GL){glDraw(tm);ctx.clearRect(0,0,cv.width,cv.height)}else ctx.drawImage(src,ox*dpr,oy*dpr);LX.globalCompositeOperation='source-over';LX.clearRect(0,0,LY.width,LY.height);for(R of RS){N=R.N;d=R.d;v=R.v;drawR(tm)}
   LX.globalAlpha=1;LX.globalCompositeOperation='destination-in';LX.drawImage(MK,0,0);ctx.globalCompositeOperation='soft-light';ctx.drawImage(LY,0,0);ctx.globalCompositeOperation='source-over'}
  function drawR(tm){
   const iw=src.width,ih=src.height,rx=ox*dpr+R.x0*iw,ry=oy*dpr+R.y0*ih,rw=(R.x1-R.x0)*iw,rh=(R.y1-R.y0)*ih,cw=rw/N,amb=reduce?0:Math.sin(tm/1500);
@@ -845,7 +875,7 @@ function wireBreeze(box){
   const p={x,y,t:performance.now()};if(last&&p.t-last.t<120){const vx=(cx-last.cx)/Math.max(8,p.t-last.t)*16;
    for(R of RS){N=R.N;d=R.d;v=R.v;if(x>R.x0-.04&&x<R.x1+.04&&y>R.y0-.05&&y<R.y1+.05){const c=(x-R.x0)/(R.x1-R.x0)*N,w=N*.07;
     for(let i=Math.max(0,Math.floor(c-3*w));i<Math.min(N,Math.ceil(c+3*w));i++){const g=Math.exp(-((i-c)**2)/(2*w*w));v[i]+=Math.max(-4,Math.min(4,vx))*g*.22*Math.sin(Math.PI*(i+.5)/N)}
-    box.classList.add('touched');start()}}}
+    gust=Math.min(2.2,gust+Math.abs(vx)*.06);box.classList.add('touched');start()}}}
   last={...p,cx}}
  box.addEventListener('pointermove',e=>poke(e.clientX,e.clientY));
  box.addEventListener('touchmove',e=>{const t=e.touches[0];poke(t.clientX,t.clientY)},{passive:true});
