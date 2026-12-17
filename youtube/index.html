@@ -675,7 +675,7 @@ function wireMap(m){
  new ResizeObserver(()=>draw()).observe(m);
 }
 const CATS=[
- {no:'01',t:'커튼 · 블라인드',d:'창의 비례와 빛이 드는 방향, 창밖의 풍경까지 읽고 원단과 주름, 길이를 정합니다. 천장에서 바닥까지 이어지는 쉬어·암막 커튼과 블라인드를 맞춤 제작해 시공합니다.',g:['n43','n09','n21','n44','n37','n41','n23','n33','n47','n39','n19','n29']},
+ {no:'01',t:'커튼 · 블라인드',d:'창의 비례와 빛이 드는 방향, 창밖의 풍경까지 읽고 원단과 주름, 길이를 정합니다. 천장에서 바닥까지 이어지는 쉬어·암막 커튼과 블라인드를 맞춤 제작해 시공합니다.',g:['n43','c01','n09','n21','n44','c02','n37','n41','n23','c03','n33','n47','n39','n19','n29']},
  {no:'02',t:'가구 · 홈데코',d:'가구의 조형과 소재의 대비, 베딩과 쿠션의 질감까지 함께 고릅니다. 하나의 스타일에 머물지 않고, 서로 다른 요소가 조화를 이루도록 배치를 제안합니다.',g:['n01','n38','n35','n16','n30','n49','n11','n28','n32','n18','n26','n13']},
  {no:'03',t:'인테리어 컨설팅',d:'마감재와 컬러, 조명, 가구 배치, 생활 동선까지 집 전체를 하나의 흐름으로 설계합니다. 공간의 완성도를 넘어 생활의 완성도를 높이는 라이프스타일 공간 컨설팅입니다.',g:['n07','n46','n42','n02','n45','n14','n05','n15','n12','n48','n17','n40']},
  {no:'04',t:'모델하우스 유닛',d:'성공적인 분양은 모델하우스에서 시작됩니다. 공간을 먼저 이해하고 가구와 패브릭, 소품까지 맞춰 연출하는 체험형 홈스타일링으로 분양의 가치를 완성합니다. 디애스턴 한남, 방배 THE H, 송파 포디움, 모스만코트 타운하우스 등의 모델하우스를 진행했습니다.',g:['m01','m02','m03','m04','m05','m06','m07','m08','m09']}];
@@ -697,7 +697,7 @@ const lit=()=>`<section class="wrap lit"><h2>Lighting</h2><p class="note">${tx('
 <figure class="lt lt-big" data-lt data-litfig tabindex="0" aria-label="조명 켜고 끄기 비교 사진"><img src="${SRC(LIT[0][0])}" alt="${LIT[0][2]} 조명 끈 모습" loading="lazy"><img src="${SRC(LIT[0][1])}" alt="${LIT[0][2]} 조명 켠 모습" loading="lazy"><figcaption>${LIT[0][2]}</figcaption><button type="button" class="bulb" data-bulb aria-pressed="false" aria-label="조명 켜기">${BULB}<span>OFF</span></button><span class="lt-hint"><span class="pc">마우스를 올리면 조명이 켜집니다</span><span class="mo">0.5초 꾹 누르면 조명이 켜집니다</span></span></figure>
 <div class="lit-th">${LIT.map((x,i)=>`<button type="button" data-litpick="${i}" aria-pressed="${i?'false':'true'}" aria-label="${x[2]} 보기"><img src="${SRC(x[1])}" alt="" loading="lazy"></button>`).join('')}</div></section>`;
 // ---------- 시안 A ----------
-const HA=['h1','h2','h4','h5','h6','h3'];
+const HA=['h7','h1','h2','h4','h5','h6','h3'];
 const A={
  nav:()=>`<header class="nav wrap"><a class="wm" href="#a"><img class="lg-g" src="/img/hans-deco-line-green.svg" alt="HANS &amp; DECO 한스앤데코"><img class="lg-c" src="/img/hans-deco-line-cream.svg" alt="" aria-hidden="true"></a>${menu('a')}</header>`,
  home(){return this.nav()+`<div class="wrap"><div class="hero" data-hero><div class="sl">${HA.map((k,i)=>`<img src="${SRC(k)}" alt="한스앤데코 대표 사진 ${i+1}" class="${i?'':'on'}"${i>1?' loading="lazy"':''} decoding="async">`).join('')}<div class="hdots">${HA.map((k,i)=>`<button type="button" data-hd="${i}" aria-label="${i+1}번째 사진" aria-current="${i?'false':'true'}"></button>`).join('')}</div></div>
