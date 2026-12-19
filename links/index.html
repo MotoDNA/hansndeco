@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>한스앤데코 · Hans &amp; Deco</title>
+<meta name="description" content="한스앤데코 — 공식 홈페이지, 블로그, 유튜브, 인스타그램, 네이버 방문자 리뷰를 한 곳에서.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://hansndeco.kr/">
+<meta name="theme-color" content="#14120f">
+<meta property="og:title" content="한스앤데코 · Hans &amp; Deco">
+<meta property="og:description" content="홈페이지 · 블로그 · 유튜브 · 인스타그램 · 네이버 리뷰">
+<meta property="og:image" content="https://hansndeco.kr/img/h1.jpg">
+<link rel="icon" href="/img/hans-deco-circle.svg?v=3" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/hans-deco-circle-180.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Noto Sans KR',system-ui,sans-serif;color:#f4efe8;background:#14120f;-webkit-font-smoothing:antialiased;min-height:100svh}
+.bg{position:fixed;inset:0;background:url(/img/h1.jpg) center/cover no-repeat;transform:scale(1.06);animation:drift 18s ease-in-out infinite alternate}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,12,10,.55) 0%,rgba(14,12,10,.72) 45%,rgba(14,12,10,.92) 100%)}
+@keyframes drift{to{transform:scale(1.12) translateX(-1.5%)}}
+main{position:relative;z-index:1;min-height:100svh;max-width:440px;margin:0 auto;padding:calc(64px + env(safe-area-inset-top)) 24px calc(40px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.logo{width:var(--lw,170px);height:auto;display:block;margin:0 auto}
+.kr{font-family:'Noto Serif KR',serif;font-weight:300;font-size:15px;letter-spacing:.32em;text-align:center;margin-top:22px;color:#e9e2d8}
+.tag{font-size:12.5px;font-weight:300;letter-spacing:.06em;text-align:center;margin-top:10px;color:rgba(244,239,232,.62);line-height:1.7}
+.line{width:28px;height:1px;background:rgba(244,239,232,.35);margin:30px auto 34px}
+nav{display:flex;flex-direction:column;gap:12px}
+nav a{position:relative;display:flex;align-items:center;gap:16px;min-height:64px;padding:0 20px;border-radius:14px;text-decoration:none;color:#f4efe8;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);transition:background .25s,border-color .25s,transform .25s;opacity:0;transform:translateY(14px);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
+nav a:nth-child(1){animation-delay:.15s}nav a:nth-child(2){animation-delay:.25s}nav a:nth-child(3){animation-delay:.35s}nav a:nth-child(4){animation-delay:.45s}nav a:nth-child(5){animation-delay:.55s}
+@keyframes up{to{opacity:1;transform:none}}
+nav a:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3)}
+nav a:active{transform:scale(.98)}
+nav a:focus-visible{outline:2px solid #f4efe8;outline-offset:3px}
+.ic{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.1)}
+.ic svg{width:20px;height:20px}
+.tx{flex:1;min-width:0}
+.tx b{display:block;font-weight:500;font-size:15.5px;letter-spacing:.01em}
+.tx small{display:block;font-size:12px;font-weight:300;color:rgba(244,239,232,.6);margin-top:3px}
+.ar{flex:none;width:16px;height:16px;opacity:.5;transition:transform .25s,opacity .25s}
+nav a:hover .ar{transform:translateX(3px);opacity:.9}
+nav a.nv .ic{background:#03c75a}
+nav a.nv{border-color:rgba(3,199,90,.45)}
+nav a.bl .ic{background:rgba(3,199,90,.22)}
+footer{margin-top:auto;padding-top:40px;text-align:center;font-size:11.5px;font-weight:300;color:rgba(244,239,232,.45);line-height:1.8;letter-spacing:.04em}
+footer a{color:inherit}
+@media (prefers-reduced-motion:reduce){.bg{animation:none}nav a{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<main>
+<header>
+<img class="logo" src="/img/hans-deco-text-cream.svg" alt="한스앤데코" style="--lw:160px">
+<p class="kr">한스앤데코</p>
+<p class="tag">파주 커튼 · 블라인드 · 홈스타일링</p>
+</header>
+<div class="line"></div>
+<nav>
+<a href="https://hansndeco.kr/" target="_blank" rel="noopener">
+<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span>
+<span class="tx"><b>공식 홈페이지</b><small>시공 사례 · 상담 신청</small></span>
+<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
+<a class="bl" href="https://search.naver.com/search.naver?ssc=tab.blog.all&query=%ED%95%9C%EC%8A%A4%EC%95%A4%EB%8D%B0%EC%BD%94%20%ED%8C%8C%EC%A3%BC" target="_blank" rel="noopener">
+<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span>
+<span class="tx"><b>블로그</b><small>현장 이야기 · 시공 기록</small></span>
+<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
+<a href="https://www.youtube.com/@%ED%95%9C%EC%8A%A4%EC%95%A4%EB%8D%B0%EC%BD%94/shorts" target="_blank" rel="noopener">
+<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.2 5 2.8-5 2.8z" fill="currentColor"/></svg></span>
+<span class="tx"><b>유튜브</b><small>현장 영상 · 랜선 집들이</small></span>
+<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
+<a href="https://www.instagram.com/hans_n_deco/" target="_blank" rel="noopener">
+<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg></span>
+<span class="tx"><b>인스타그램</b><small>@hans_n_deco</small></span>
+<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
+<a class="nv" href="https://m.place.naver.com/place/1120982327/review/visitor" target="_blank" rel="noopener">
+<span class="ic"><svg viewBox="0 0 24 24"><path fill="#fff" d="M14.6 12.6 9.2 5H5v14h4.4v-7.6L14.8 19H19V5h-4.4z"/></svg></span>
+<span class="tx"><b>네이버 방문자 리뷰</b><small>고객님들의 솔직한 후기</small></span>
+<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a>
+</nav>
+<footer>상담 <a href="tel:01033065975">010-3306-5975</a><br>© Hans &amp; Deco</footer>
+</main>
+</body>
+</html>
