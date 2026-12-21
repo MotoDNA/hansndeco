@@ -230,19 +230,19 @@ header.nav.fl.hid{transform:translateY(-100%)}
 @media(max-width:760px){.show{grid-template-columns:minmax(0,1fr)}}
 .lit .note{margin:-6px 0 22px}
 .bz-sec .note{margin:-6px 0 22px}
-.bz-wrap{display:grid;grid-template-columns:1fr minmax(0,520px);gap:clamp(28px,5vw,80px);align-items:end}
+.bz-wrap{display:flex;flex-direction:column;gap:clamp(22px,3vw,40px)}.bz-txt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,64px);align-items:end}.bz-txt .bz-q{margin:0}
 .bz-q{font-family:'Noto Serif KR',serif;font-size:clamp(24px,2.6vw,38px);line-height:1.45;margin:0 0 20px;color:var(--ink)}
 .bz-txt p:last-child{max-width:440px;opacity:.75;line-height:1.8;margin:0}
-.bz{position:relative;aspect-ratio:941/1672;max-height:86vh;justify-self:end;width:100%;overflow:hidden;background:#ddd8cf;touch-action:pan-y;cursor:grab}
+.bz{position:relative;aspect-ratio:3/2;width:100%;overflow:hidden;background:#ddd8cf;touch-action:pan-y;cursor:grab}
 .bz img,.bz canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 .bz.ready img{visibility:hidden}
-.bz canvas.bz-gl{z-index:0}.bz.gl canvas:not(.bz-gl){z-index:1;mix-blend-mode:soft-light}
-.bz-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:30px;background:rgba(255,255,255,.82);backdrop-filter:blur(6px);font-size:13px;color:#33352c;pointer-events:none;transition:opacity .6s}
+.bz canvas.bz-gl{z-index:0}.bz.gl canvas:not(.bz-gl){display:none}
+.bz-hint{position:absolute;left:50%;bottom:22px;white-space:nowrap;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:30px;background:rgba(255,255,255,.82);backdrop-filter:blur(6px);font-size:13px;color:#33352c;pointer-events:none;transition:opacity .6s}
 .bz-hint i{width:22px;height:10px;border-radius:10px;border:1.5px solid #5E6349;position:relative}
 .bz-hint i::after{content:"";position:absolute;top:1px;left:2px;width:5px;height:5px;border-radius:50%;background:#5E6349;animation:bzh 1.6s ease-in-out infinite}
 @keyframes bzh{50%{left:12px}}
 .bz.touched .bz-hint{opacity:0}
-@media(max-width:760px){.bz-wrap{grid-template-columns:1fr}.bz{aspect-ratio:4/5;max-height:none}}
+@media(max-width:760px){.bz-txt{grid-template-columns:1fr;gap:14px}.bz{aspect-ratio:4/5}.bz img{object-position:22% 50%}}
 .lt-big{aspect-ratio:16/9;max-height:82vh;width:100%}
 .lt.lock img+img{opacity:1}
 .bulb{position:absolute;left:16px;bottom:16px;z-index:2;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:#262626;cursor:pointer;transition:background .3s,box-shadow .3s}
@@ -772,8 +772,8 @@ const showroom=v=>`<section class="wrap"><h2>Showroom</h2><div class="show"><div
 <div><dl><dt>위치</dt><dd>경기도 ${ADDR} (야당역 3번 출구 도보 6분)</dd><dt>운영 시간</dt><dd>오전 11시 – 오후 7시 · 연중무휴 (예약 필수)<small class="away">외부 업무가 잦아 부재중일 경우가 있습니다.<br>반드시 방문 예약 후 방문해 주세요.</small></dd><dt>예약 방법</dt><dd>전화 ${TEL} · 네이버 예약 · 상담 신청</dd><dt>주차</dt><dd>쇼룸 앞 주차 가능</dd></dl>
 <div class="acts"><a class="btn cta" href="#${v}-contact">문의·방문예약</a><a class="out" href="https://naver.me/IFFdSWPX" target="_blank" rel="noopener">네이버 예약 ↗</a><a class="out" href="tel:01033065975">전화 예약 ↗</a></div></div></div></section>`;
 const breeze=()=>`<section class="wrap bz-sec"><h2>Breeze</h2><p class="note">한스앤데코의 쉬어 커튼은 바람 한 줄기에도 부드럽게 흔들립니다.</p>
-<div class="bz-wrap"><div class="bz-txt"><p class="bz-q">창밖의 풍경은 그대로,<br>빛은 부드럽게.</p><p>천장 간접조명 라인에서 바닥까지 곧게 떨어지는 아이보리 쉬어 커튼. 창의 비례에 맞춰 주름 간격과 길이를 정하면, 바람이 스칠 때마다 공간에 잔잔한 리듬이 생깁니다.</p></div>
-<div class="bz" data-bz><canvas aria-hidden="true"></canvas><img src="/img/n43.jpg" alt="시티뷰 창 양옆의 아이보리 쉬어 커튼" loading="lazy" decoding="async"><span class="bz-hint"><i></i>커튼 위로 움직여 보세요</span></div></div></section>`;
+<div class="bz-wrap"><div class="bz-txt"><p class="bz-q">창밖의 풍경은 그대로,<br>빛은 부드럽게.</p><p>천장에서 바닥까지 창 한 면을 곧게 감싸는 쉬어 커튼. 창의 비례에 맞춰 주름 간격과 길이를 정하면, 바람이 스칠 때마다 공간에 잔잔한 리듬이 생깁니다.</p></div>
+<div class="bz" data-bz><canvas aria-hidden="true"></canvas><img src="/img/bz1.jpg" srcset="/img/bz1-m.jpg 1400w, img/bz1.jpg 2600w" sizes="(max-width:760px) 100vw, 1280px" alt="침실 창 전체를 덮은 그레이 쉬어 커튼" loading="lazy" decoding="async"><span class="bz-hint"><i></i>커튼 위로 움직여 보세요</span></div></div></section>`;
 const lit=()=>`<section class="wrap lit"><h2>Lighting</h2><p class="note">${tx('litNote')}</p>
 <figure class="lt lt-big" data-lt data-litfig tabindex="0" aria-label="조명 켜고 끄기 비교 사진"><img src="${SRC(LIT[0][0])}" alt="${LIT[0][2]} 조명 끈 모습" loading="lazy"><img src="${SRC(LIT[0][1])}" alt="${LIT[0][2]} 조명 켠 모습" loading="lazy"><figcaption>${LIT[0][2]}</figcaption><button type="button" class="bulb" data-bulb aria-pressed="false" aria-label="조명 켜기">${BULB}<span>OFF</span></button><span class="lt-hint"><span class="pc">마우스를 올리면 조명이 켜집니다</span><span class="mo">0.5초 꾹 누르면 조명이 켜집니다</span></span></figure>
 <div class="lit-th">${LIT.map((x,i)=>`<button type="button" data-litpick="${i}" aria-pressed="${i?'false':'true'}" aria-label="${x[2]} 보기"><img src="${SRC(x[1])}" alt="" loading="lazy"></button>`).join('')}</div></section>`;
@@ -840,7 +840,7 @@ document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;i
 
 function wireBreeze(box){
  const cv=box.querySelector('canvas'),img=box.querySelector('img'),ctx=cv.getContext('2d');
- const RS=[{x0:0,x1:.362,y0:.252,y1:.865,poly:[[0,.252],[.362,.261],[.362,.803],[.17,.835],[0,.862]]},{x0:.772,x1:.964,y0:.321,y1:.718,poly:[[.772,.321],[.964,.339],[.964,.695],[.772,.718]]}],FX=.5,FY=.5,COL=3;let LY,LX,MK,R,W,H,dpr,sc,ox,oy,src,N,d,v,run=false,vis=false,last=null,raf,t0=performance.now(),energy=1;
+ const RS=[{x0:0,x1:.455,y0:.18,y1:.84,poly:[[0,.17],[.458,.35],[.458,.66],[.40,.705],[.30,.755],[.20,.79],[.165,.795],[.165,.665],[0,.655]]}],TOP=[.18,.355],BOT=[.84,.66],FX=.22,FY=.5,COL=3;let LY,LX,MK,R,W,H,dpr,sc,ox,oy,src,N,d,v,run=false,vis=false,last=null,raf,t0=performance.now(),energy=1;
  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
  function layout(){dpr=Math.min(devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;if(!W||!H||!img.naturalWidth){src=null;return}cv.width=W*dpr;cv.height=H*dpr;
   const iw=img.naturalWidth,ih=img.naturalHeight;sc=Math.max(W/iw,H/ih);ox=(W-iw*sc)*FX;oy=(H-ih*sc)*FY;
@@ -856,28 +856,27 @@ function wireBreeze(box){
    if(!gl){const c=document.createElement('canvas');c.className='bz-gl';c.setAttribute('aria-hidden','true');gl=c.getContext('webgl',{premultipliedAlpha:false,antialias:false});if(!gl)return;box.insertBefore(c,cv);
     const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
     gp=gl.createProgram();gl.attachShader(gp,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
-    gl.attachShader(gp,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform sampler2D T,M;uniform vec2 V,O,S;uniform vec4 A,B;uniform float t,g,dp;
+    gl.attachShader(gp,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform sampler2D T,M;uniform vec2 V,O,S;uniform vec4 A;uniform vec4 L;uniform float t,g,dp;
 float w(vec4 r,vec2 p){return smoothstep(0.,.08,(p.x-r.x)/(r.z-r.x))*smoothstep(0.,.08,(r.z-p.x)/(r.z-r.x));}
-vec2 sway(vec4 r,vec2 p,float ph){float yn=clamp((p.y-r.y)/(r.w-r.y),0.,1.);float a=pow(yn,1.6)*(1.+g)*dp;float xs=p.x/dp;
+vec2 sway(vec4 r,vec2 p,float ph){float fx=clamp((p.x-r.x)/(r.z-r.x),0.,1.);float yt=mix(L.x,L.y,fx),yb=mix(L.z,L.w,fx);float yn=clamp((p.y-yt)/(yb-yt),0.,1.);float a=pow(yn,1.6)*(1.+g)*dp;float xs=p.x/dp;
  float s1=sin(6.2832*t/3.4+ph+xs*.012+yn*1.3),s2=sin(6.2832*t/5.3+ph*1.7-xs*.021+yn*2.2),s3=sin(6.2832*t/2.1+xs*.05+yn*3.);
  return vec2(a*(3.2*s1+1.6*s2+.5*s3),a*(.45*s2))*w(r,p);}
-void main(){vec2 p=vec2(gl_FragCoord.x,V.y-gl_FragCoord.y);float m=texture2D(M,p/V).a;vec2 d=(sway(A,p,0.)+sway(B,p,1.9))*m;
+void main(){vec2 p=vec2(gl_FragCoord.x,V.y-gl_FragCoord.y);float m=texture2D(M,p/V).a;vec2 d=sway(A,p,0.)*m;
  vec2 u=(p-d-O)/S;gl_FragColor=texture2D(T,clamp(u,vec2(0.),vec2(1.)));}`));
     gl.linkProgram(gp);gl.useProgram(gp);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
     const al=gl.getAttribLocation(gp,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
-    'T M V O S A B t g dp'.split(' ').forEach(k=>gu[k]=gl.getUniformLocation(gp,k));
+    'T M V O S A L t g dp'.split(' ').forEach(k=>gu[k]=gl.getUniformLocation(gp,k));
     const tx=()=>{const o=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,o);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);return o};gtx=tx();gmk=tx();}
    const c=gl.canvas;c.width=cv.width;c.height=cv.height;gl.viewport(0,0,c.width,c.height);
    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,gtx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,gmk);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,MK);
    gl.uniform1i(gu.T,0);gl.uniform1i(gu.M,1);gl.uniform2f(gu.V,c.width,c.height);gl.uniform2f(gu.O,ox*dpr,oy*dpr);gl.uniform2f(gu.S,src.width,src.height);gl.uniform1f(gu.dp,dpr*Math.min(1.4,Math.max(.7,W/520)));
-   const r=q=>[ox*dpr+q.x0*src.width,oy*dpr+q.y0*src.height,ox*dpr+q.x1*src.width,oy*dpr+q.y1*src.height];gl.uniform4fv(gu.A,r(RS[0]));gl.uniform4fv(gu.B,r(RS[1]));
+   const r=q=>[ox*dpr+q.x0*src.width,oy*dpr+q.y0*src.height,ox*dpr+q.x1*src.width,oy*dpr+q.y1*src.height];gl.uniform4fv(gu.A,r(RS[0]));const yy=f=>oy*dpr+f*src.height;gl.uniform4f(gu.L,yy(TOP[0]),yy(TOP[1]),yy(BOT[0]),yy(BOT[1]));
    GL=gl;box.classList.add('gl');
   }catch(e){GL=null;box.classList.remove('gl');if(gl&&gl.canvas.parentNode)gl.canvas.remove();gl=null}
  }
  function glDraw(tm){gl.uniform1f(gu.t,tm/1000);gl.uniform1f(gu.g,gust);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gust*=.985}
- function draw(tm){if(!src||!src.width||!src.height)return;ctx.setTransform(1,0,0,1,0,0);if(GL){glDraw(tm);ctx.clearRect(0,0,cv.width,cv.height)}else ctx.drawImage(src,ox*dpr,oy*dpr);LX.globalCompositeOperation='source-over';LX.clearRect(0,0,LY.width,LY.height);for(R of RS){N=R.N;d=R.d;v=R.v;drawR(tm)}
-  LX.globalAlpha=1;LX.globalCompositeOperation='destination-in';LX.drawImage(MK,0,0);ctx.globalCompositeOperation='soft-light';ctx.drawImage(LY,0,0);ctx.globalCompositeOperation='source-over'}
+ function draw(tm){if(!src||!src.width||!src.height)return;ctx.setTransform(1,0,0,1,0,0);if(GL){glDraw(tm);ctx.clearRect(0,0,cv.width,cv.height)}else ctx.drawImage(src,ox*dpr,oy*dpr)}
  function drawR(tm){
   const iw=src.width,ih=src.height,rx=ox*dpr+R.x0*iw,ry=oy*dpr+R.y0*ih,rw=(R.x1-R.x0)*iw,rh=(R.y1-R.y0)*ih,cw=rw/N,amb=reduce?0:Math.sin(tm/1500);
   if(!R.gp||R.gk!==ry+':'+rh){R.gk=ry+':'+rh;const mk=c=>{const g=LX.createLinearGradient(0,ry,0,ry+rh);g.addColorStop(0,c+'0)');g.addColorStop(.35,c+'.55)');g.addColorStop(1,c+'1)');return g};R.gp=mk('rgba(255,250,240,');R.gn=mk('rgba(70,60,48,')}
