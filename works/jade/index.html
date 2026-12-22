@@ -788,7 +788,7 @@ function wireBreeze(box){
   RS.forEach(q=>{q.N=Math.max(6,Math.round((q.x1-q.x0)*iw*sc/COL));q.d=new Float32Array(q.N);q.v=new Float32Array(q.N)});glSetup();draw(0)}
 
  /* 바람 흔들림: 위(커튼 봉)는 고정, 아래로 갈수록 천천히 좌우로 흔들림(참고 영상 방식) */
- let GL=null,gp,gu={},gtx,gmk,gl,gust=0;
+ let GL=null,gp,gu={},gtx,gmk,gl,gust=0,gustT=0;
  function glSetup(){
   if(reduce)return;
   try{
@@ -797,9 +797,10 @@ function wireBreeze(box){
     gp=gl.createProgram();gl.attachShader(gp,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
     gl.attachShader(gp,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform sampler2D T,M;uniform vec2 V,O,S;uniform vec4 A;uniform vec4 L;uniform float t,g,dp;
 float w(vec4 r,vec2 p){return smoothstep(0.,.08,(p.x-r.x)/(r.z-r.x))*smoothstep(0.,.08,(r.z-p.x)/(r.z-r.x));}
-vec2 sway(vec4 r,vec2 p,float ph){float fx=clamp((p.x-r.x)/(r.z-r.x),0.,1.);float yt=mix(L.x,L.y,fx),yb=mix(L.z,L.w,fx);float yn=clamp((p.y-yt)/(yb-yt),0.,1.);float a=pow(yn,1.6)*(1.+g)*dp;float xs=p.x/dp;
- float s1=sin(6.2832*t/3.4+ph+xs*.012+yn*1.3),s2=sin(6.2832*t/5.3+ph*1.7-xs*.021+yn*2.2),s3=sin(6.2832*t/2.1+xs*.05+yn*3.);
- return vec2(a*(3.2*s1+1.6*s2+.5*s3),a*(.45*s2))*w(r,p);}
+vec2 sway(vec4 r,vec2 p,float ph){float fx=clamp((p.x-r.x)/(r.z-r.x),0.,1.);float yt=mix(L.x,L.y,fx),yb=mix(L.z,L.w,fx);float yn=clamp((p.y-yt)/(yb-yt),0.,1.);
+ float gw=.5+.5*sin(6.2832*t/11.-fx*1.6);gw=gw*gw*(3.-2.*gw);float a=pow(yn,2.)*(.35+.65*gw+g)*dp*7.;
+ float b=sin(6.2832*t/6.2-fx*2.2-yn*.9)*.75+sin(6.2832*t/3.9-fx*3.1-yn*.6+1.3)*.25;
+ return vec2(a*b,-a*.22*max(0.,b)*yn)*w(r,p);}
 void main(){vec2 p=vec2(gl_FragCoord.x,V.y-gl_FragCoord.y);float m=smoothstep(.55,1.,texture2D(M,p/V).a);m*=m;vec2 d=sway(A,p,0.)*m;
  vec2 u=(p-d-O)/S;gl_FragColor=texture2D(T,clamp(u,vec2(0.),vec2(1.)));}`));
     gl.linkProgram(gp);gl.useProgram(gp);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
@@ -814,7 +815,7 @@ void main(){vec2 p=vec2(gl_FragCoord.x,V.y-gl_FragCoord.y);float m=smoothstep(.5
    GL=gl;box.classList.add('gl');
   }catch(e){GL=null;box.classList.remove('gl');if(gl&&gl.canvas.parentNode)gl.canvas.remove();gl=null}
  }
- function glDraw(tm){gl.uniform1f(gu.t,tm/1000);gl.uniform1f(gu.g,gust);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gust*=.985}
+ function glDraw(tm){gust+=(gustT-gust)*.02;gustT*=.993;gl.uniform1f(gu.t,tm/1000);gl.uniform1f(gu.g,gust);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
  function draw(tm){if(!src||!src.width||!src.height)return;ctx.setTransform(1,0,0,1,0,0);if(GL){glDraw(tm);ctx.clearRect(0,0,cv.width,cv.height)}else ctx.drawImage(src,ox*dpr,oy*dpr)}
  function drawR(tm){
   const iw=src.width,ih=src.height,rx=ox*dpr+R.x0*iw,ry=oy*dpr+R.y0*ih,rw=(R.x1-R.x0)*iw,rh=(R.y1-R.y0)*ih,cw=rw/N,amb=reduce?0:Math.sin(tm/1500);
@@ -832,7 +833,7 @@ void main(){vec2 p=vec2(gl_FragCoord.x,V.y-gl_FragCoord.y);float m=smoothstep(.5
   const p={x,y,t:performance.now()};if(last&&p.t-last.t<120){const vx=(cx-last.cx)/Math.max(8,p.t-last.t)*16;
    for(R of RS){N=R.N;d=R.d;v=R.v;if(x>R.x0-.04&&x<R.x1+.04&&y>R.y0-.05&&y<R.y1+.05){const c=(x-R.x0)/(R.x1-R.x0)*N,w=N*.07;
     for(let i=Math.max(0,Math.floor(c-3*w));i<Math.min(N,Math.ceil(c+3*w));i++){const g=Math.exp(-((i-c)**2)/(2*w*w));v[i]+=Math.max(-4,Math.min(4,vx))*g*.22*Math.sin(Math.PI*(i+.5)/N)}
-    gust=Math.min(2.2,gust+Math.abs(vx)*.06);box.classList.add('touched');start()}}}
+    gustT=Math.min(.6,Math.max(gustT,gust+Math.abs(vx)*.02));box.classList.add('touched');start()}}}
   last={...p,cx}}
  box.addEventListener('pointermove',e=>poke(e.clientX,e.clientY));
  box.addEventListener('touchmove',e=>{const t=e.touches[0];poke(t.clientX,t.clientY)},{passive:true});
